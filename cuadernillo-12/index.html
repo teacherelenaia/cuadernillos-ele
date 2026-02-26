@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌦️ EL TIEMPO Y LAS ESTACIONES ❄️ - Cuadernillo 12</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0EA5E9;
+    --secondary: #F59E0B;
+    --accent: #8B5CF6;
+    --green: #22C55E;
+    --red: #EF4444;
+    --dark: #0C4A6E;
+    --light: #F0F9FF;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: #BAE6FD;
+    --correct-bg: #DCFCE7;
+    --correct-border: #22C55E;
+    --wrong-bg: #FEE2E2;
+    --wrong-border: #EF4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.6;
+    background-image:
+      radial-gradient(circle at 5% 10%, rgba(14,165,233,0.1) 0%, transparent 45%),
+      radial-gradient(circle at 95% 90%, rgba(245,158,11,0.08) 0%, transparent 45%);
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0284C7 0%, #38BDF8 45%, #F59E0B 100%);
+    padding: 2.5rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '☀️🌧️❄️🌈🌤️⛈️';
+    position: absolute;
+    font-size: 3.5rem;
+    opacity: 0.07;
+    top: 5px; left: 0; right: 0;
+    letter-spacing: 1.5rem;
+    pointer-events: none;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 0; right: 0;
+    height: 42px;
+    background: var(--light);
+    border-radius: 50% 50% 0 0 / 42px 42px 0 0;
+  }
+  .header-badge { display: inline-block; background: rgba(255,255,255,0.22); color: white; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.3rem 1rem; border-radius: 999px; margin-bottom: 0.8rem; border: 1px solid rgba(255,255,255,0.35); }
+  .header h1 { font-family: 'Baloo 2', cursive; font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 800; color: white; text-shadow: 3px 3px 0px rgba(0,0,0,0.15); margin-bottom: 0.3rem; }
+  .header p { color: rgba(255,255,255,0.9); font-size: 1.05rem; font-weight: 600; margin-bottom: 1.5rem; }
+  .student-info { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
+  .info-field { background: rgba(255,255,255,0.92); border-radius: 12px; padding: 0.45rem 1.1rem; display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; font-weight: 700; color: var(--dark); }
+  .info-field span { color: var(--muted); font-weight: 600; }
+  .info-field input { border: none; outline: none; background: transparent; font-family: 'Nunito', sans-serif; font-size: 0.88rem; font-weight: 700; color: var(--dark); width: 120px; }
+
+  /* LAYOUT */
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 2rem; }
+  @media(max-width:600px){ .tips-grid { grid-template-columns: 1fr; } }
+  .tip-card { background: white; border-radius: 16px; padding: 1.4rem; border: 2px solid var(--border); box-shadow: 0 2px 12px rgba(14,165,233,0.07); }
+  .tip-card h3 { font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 700; margin-bottom: 0.7rem; display: flex; align-items: center; gap: 0.4rem; }
+  .tip-card ul { list-style: none; }
+  .tip-card ul li { padding: 0.22rem 0; font-size: 0.88rem; display: flex; align-items: flex-start; gap: 0.4rem; }
+  .tip-card ul li::before { content: '•'; color: var(--primary); font-weight: 900; }
+
+  /* SECTION */
+  .section { background: white; border-radius: 20px; padding: 2rem; margin-bottom: 2rem; border: 2px solid #E2E8F0; box-shadow: 0 4px 20px rgba(0,0,0,0.05); position: relative; overflow: hidden; }
+  .section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary)); }
+  .section-title { font-family: 'Baloo 2', cursive; font-size: 1.5rem; font-weight: 800; color: var(--dark); display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.3rem; }
+  .section-subtitle { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.5rem; font-weight: 600; }
+
+  /* GRAMMAR BOX */
+  .grammar-box { background: linear-gradient(135deg, #EDE9FE, #DDD6FE); border: 2px solid #8B5CF6; border-radius: 14px; padding: 1.3rem 1.5rem; margin-bottom: 1.5rem; }
+  .grammar-box h4 { font-family: 'Baloo 2', cursive; color: #5B21B6; font-size: 1rem; font-weight: 800; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.4rem; }
+
+  /* INFO BOX */
+  .info-box { background: linear-gradient(135deg, #E0F2FE, #BAE6FD); border: 2px solid #38BDF8; border-radius: 14px; padding: 1.1rem 1.4rem; margin-bottom: 1.2rem; font-size: 0.9rem; color: #0C4A6E; font-weight: 600; }
+
+  /* SEASON CARDS */
+  .season-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+  @media(max-width:600px){ .season-grid { grid-template-columns: 1fr 1fr; } }
+  .season-card { border-radius: 16px; padding: 1.2rem 0.8rem; text-align: center; border: 3px solid; }
+  .season-card.spring { background: linear-gradient(135deg,#FDF4FF,#FAE8FF); border-color: #E879F9; }
+  .season-card.summer { background: linear-gradient(135deg,#FFFBEB,#FEF3C7); border-color: #F59E0B; }
+  .season-card.autumn { background: linear-gradient(135deg,#FFF7ED,#FFEDD5); border-color: #F97316; }
+  .season-card.winter { background: linear-gradient(135deg,#EFF6FF,#DBEAFE); border-color: #3B82F6; }
+  .season-card .big-emoji { font-size: 2.5rem; display: block; margin-bottom: 0.4rem; }
+  .season-card .season-name { font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 1rem; display: block; margin-bottom: 0.2rem; }
+  .season-card .season-en { font-size: 0.75rem; color: var(--muted); font-weight: 600; display: block; margin-bottom: 0.5rem; }
+  .season-card .season-months { font-size: 0.72rem; font-weight: 700; color: var(--text); }
+
+  /* VOCAB GRID */
+  .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px,1fr)); gap: 0.7rem; margin-bottom: 1.5rem; }
+  .vocab-card { background: linear-gradient(135deg, #F0F9FF, #E0F2FE); border: 2px solid #7DD3FC; border-radius: 12px; padding: 0.7rem; text-align: center; transition: transform 0.2s, box-shadow 0.2s; }
+  .vocab-card:hover { transform: translateY(-2px); box-shadow: 0 5px 14px rgba(14,165,233,0.22); }
+  .vocab-card .emoji { font-size: 1.9rem; display: block; margin-bottom: 0.2rem; }
+  .vocab-card .word { font-weight: 800; font-size: 0.82rem; color: var(--dark); }
+  .vocab-card .translation { font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; margin-bottom: 1.1rem; font-size: 0.9rem; }
+  th { background: linear-gradient(135deg, #0C4A6E, #0369A1); color: white; padding: 0.65rem 1rem; text-align: left; font-weight: 700; font-size: 0.83rem; }
+  th:first-child { border-radius: 8px 0 0 0; } th:last-child { border-radius: 0 8px 0 0; }
+  td { padding: 0.6rem 1rem; border-bottom: 1px solid #E2E8F0; vertical-align: middle; }
+  tr:nth-child(even) td { background: #F8FAFC; }
+  tr:last-child td { border-bottom: none; }
+
+  /* EXERCISE */
+  .exercise-label { font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem; }
+  .exercise-label .badge { background: var(--primary); color: white; padding: 0.18rem 0.65rem; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
+  .exercise-line { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+  .exercise-num { background: var(--dark); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; flex-shrink: 0; }
+  .exercise-text { font-size: 0.93rem; color: var(--text); }
+
+  /* INPUTS */
+  .answer-input { border: 2px solid #E2E8F0; border-radius: 8px; padding: 0.33rem 0.75rem; font-family: 'Nunito', sans-serif; font-size: 0.93rem; font-weight: 700; outline: none; width: 140px; transition: border-color 0.2s, background 0.2s; background: #F8FAFC; }
+  .answer-input:focus { border-color: var(--primary); background: white; }
+  .answer-input.correct { border-color: var(--correct-border) !important; background: var(--correct-bg) !important; color: #166534; }
+  .answer-input.wrong { border-color: var(--wrong-border) !important; background: var(--wrong-bg) !important; color: #991B1B; }
+  .feedback-icon { font-size: 1.1rem; opacity: 0; transition: opacity 0.2s; }
+  .feedback-icon.visible { opacity: 1; }
+  .hint-text { font-size: 0.78rem; color: #991B1B; font-weight: 700; opacity: 0; transition: opacity 0.2s; }
+  .hint-text.visible { opacity: 1; }
+
+  /* BUTTONS */
+  .check-btn { background: linear-gradient(135deg, var(--primary), #0369A1); color: white; border: none; border-radius: 12px; padding: 0.55rem 1.4rem; font-family: 'Baloo 2', cursive; font-size: 0.98rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 0.4rem; margin-top: 0.9rem; transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 4px 12px rgba(14,165,233,0.3); }
+  .check-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(14,165,233,0.4); }
+  .check-btn:active { transform: translateY(0); }
+
+  /* SCORE */
+  .score-display { display: none; background: linear-gradient(135deg, #ECFDF5, #D1FAE5); border: 2px solid var(--green); border-radius: 12px; padding: 0.7rem 1.1rem; margin-top: 0.7rem; font-weight: 700; color: #065F46; font-size: 0.92rem; align-items: center; gap: 0.4rem; }
+  .score-display.visible { display: flex; }
+
+  /* MC */
+  .mc-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; margin: 0.4rem 0 0.4rem 2rem; }
+  @media(max-width:500px){ .mc-options { grid-template-columns: 1fr; } }
+  .mc-option { padding: 0.42rem 0.85rem; border: 2px solid #E2E8F0; border-radius: 10px; cursor: pointer; font-size: 0.86rem; font-weight: 700; transition: all 0.15s; background: white; text-align: left; }
+  .mc-option:hover { border-color: var(--primary); background: #E0F2FE; }
+  .mc-option.correct { border-color: var(--green); background: var(--correct-bg); color: #166534; pointer-events: none; }
+  .mc-option.wrong { border-color: var(--red); background: var(--wrong-bg); color: #991B1B; pointer-events: none; }
+  .mc-option.reveal-correct { border-color: var(--green); background: var(--correct-bg); color: #166534; }
+
+  /* MATCH */
+  .match-container { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; margin-bottom: 1rem; }
+  @media(max-width:500px){ .match-container { grid-template-columns: 1fr; } }
+  .match-column h5 { font-weight: 800; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.7rem; }
+  .match-item { padding: 0.45rem 0.75rem; border: 2px solid #E2E8F0; border-radius: 10px; margin-bottom: 0.45rem; font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all 0.18s; background: white; display: flex; align-items: center; gap: 0.4rem; user-select: none; }
+  .match-item:hover { border-color: var(--primary); background: #E0F2FE; }
+  .match-item.selected { border-color: var(--accent); background: #EDE9FE; color: var(--accent); }
+  .match-item.matched-correct { border-color: var(--green); background: var(--correct-bg); color: #166534; pointer-events: none; }
+  .match-item.matched-wrong { border-color: var(--red); background: var(--wrong-bg); color: #991B1B; }
+
+  /* DIALOGUE */
+  .dialogue { background: linear-gradient(135deg, #F0F9FF, #E0F2FE); border: 2px solid #7DD3FC; border-radius: 14px; padding: 1.3rem 1.5rem; margin: 1rem 0; font-size: 0.93rem; line-height: 1.9; }
+  .dialogue strong { color: #0369A1; }
+  .dialogue .speaker { font-weight: 800; color: var(--dark); }
+
+  /* TEMP SCALE */
+  .temp-scale { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+  .temp-chip { padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.85rem; font-weight: 800; }
+  .temp-cold { background: #DBEAFE; color: #1D4ED8; border: 2px solid #93C5FD; }
+  .temp-mild { background: #ECFDF5; color: #065F46; border: 2px solid #6EE7B7; }
+  .temp-warm { background: #FFFBEB; color: #92400E; border: 2px solid #FCD34D; }
+  .temp-hot  { background: #FEF2F2; color: #991B1B; border: 2px solid #FCA5A5; }
+
+  /* OPEN AREA */
+  .open-area { width: 100%; border: 2px solid #E2E8F0; border-radius: 12px; padding: 0.8rem 1rem; font-family: 'Nunito', sans-serif; font-size: 0.93rem; min-height: 88px; resize: vertical; outline: none; transition: border-color 0.2s; line-height: 1.6; }
+  .open-area:focus { border-color: var(--primary); }
+
+  /* SELF CHECK */
+  .self-check { background: linear-gradient(135deg, #F0FDF4, #DCFCE7); border: 2px solid var(--green); border-radius: 16px; padding: 1.5rem; margin-bottom: 2rem; }
+  .self-check h3 { font-family: 'Baloo 2', cursive; font-size: 1.2rem; font-weight: 800; color: #065F46; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+  .check-item { display: flex; align-items: center; justify-content: space-between; padding: 0.55rem 0; border-bottom: 1px solid rgba(34,197,94,0.2); gap: 1rem; flex-wrap: wrap; }
+  .check-item:last-child { border-bottom: none; }
+  .check-item p { font-size: 0.88rem; font-weight: 600; color: #065F46; }
+  .emoji-options { display: flex; gap: 0.45rem; }
+  .emoji-btn { font-size: 1.35rem; cursor: pointer; padding: 0.18rem 0.35rem; border-radius: 8px; transition: transform 0.15s, background 0.15s; border: 2px solid transparent; background: none; line-height: 1; }
+  .emoji-btn:hover { transform: scale(1.2); }
+  .emoji-btn.selected { background: rgba(34,197,94,0.15); border-color: var(--green); transform: scale(1.15); }
+
+  /* BANNER */
+  .autocorrect-banner { background: linear-gradient(135deg, #EDE9FE, #DDD6FE); border: 2px solid #8B5CF6; border-radius: 14px; padding: 1rem 1.4rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem; font-size: 0.9rem; font-weight: 600; color: #4C1D95; }
+  .autocorrect-banner .icon { font-size: 1.8rem; flex-shrink: 0; }
+
+  /* TOTAL SCORE */
+  .total-score-container { position: fixed; top: 1rem; right: 1rem; background: white; border: 3px solid var(--primary); border-radius: 16px; padding: 0.65rem 1.1rem; box-shadow: 0 6px 24px rgba(14,165,233,0.18); z-index: 100; text-align: center; min-width: 95px; }
+  .score-label { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .score-number { font-family: 'Baloo 2', cursive; font-size: 1.75rem; font-weight: 800; color: var(--primary); line-height: 1; }
+  @media(max-width:600px){ .total-score-container { top: auto; bottom: 1rem; right: 1rem; } .section { padding: 1.3rem; } .container { padding: 1.2rem 1rem 4rem; } }
+
+  /* CONGRATS */
+  .congrats { background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; border-radius: 20px; padding: 2.5rem; text-align: center; margin-bottom: 2rem; }
+  .congrats h2 { font-family: 'Baloo 2', cursive; font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; text-shadow: 2px 2px 0 rgba(0,0,0,0.15); }
+  .congrats p { font-size: 1.05rem; opacity: 0.92; font-weight: 600; }
+  .next-badge { display: inline-block; background: rgba(255,255,255,0.22); border: 2px solid rgba(255,255,255,0.45); color: white; padding: 0.55rem 1.4rem; border-radius: 999px; font-weight: 800; font-size: 1rem; margin-top: 1rem; }
+
+  hr.divider { border: none; border-top: 2px solid #E2E8F0; margin: 1.5rem 0; }
+
+  @keyframes popIn { 0%{transform:scale(0.8);opacity:0} 80%{transform:scale(1.05)} 100%{transform:scale(1);opacity:1} }
+  .stagger-in > * { opacity: 0; animation: popIn 0.4s ease forwards; }
+  .stagger-in > *:nth-child(1){animation-delay:0.07s} .stagger-in > *:nth-child(2){animation-delay:0.14s}
+  .stagger-in > *:nth-child(3){animation-delay:0.21s} .stagger-in > *:nth-child(4){animation-delay:0.28s}
+  .stagger-in > *:nth-child(5){animation-delay:0.35s} .stagger-in > *:nth-child(6){animation-delay:0.42s}
+  .stagger-in > *:nth-child(7){animation-delay:0.49s} .stagger-in > *:nth-child(8){animation-delay:0.56s}
+  .stagger-in > *:nth-child(9){animation-delay:0.63s} .stagger-in > *:nth-child(10){animation-delay:0.7s}
+  .stagger-in > *:nth-child(11){animation-delay:0.77s} .stagger-in > *:nth-child(12){animation-delay:0.84s}
+</style>
+</head>
+<body>
+
+<div class="total-score-container">
+  <div class="score-label">Puntuación</div>
+  <div class="score-number" id="totalScore">0%</div>
+</div>
+
+<div class="header">
+  <div class="header-badge">Cuadernillo 12 · Nivel A1</div>
+  <h1>🌦️ EL TIEMPO Y LAS ESTACIONES ❄️</h1>
+  <p>Español para Extranjeros - Weather &amp; Seasons</p>
+  <div class="student-info">
+    <div class="info-field"><span>Nombre:</span><input type="text" placeholder="Tu nombre aquí"></div>
+    <div class="info-field"><span>País:</span><input type="text" placeholder="Tu país"></div>
+    <div class="info-field"><span>Fecha:</span><input type="text" placeholder="dd/mm/aaaa"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="autocorrect-banner">
+    <span class="icon">🤖</span>
+    <div><strong>¡Cuadernillo autocorregible! / Auto-corrected workbook!</strong><br>
+    Escribe tu respuesta y pulsa <em>Comprobar</em>. ✅ verde = correcto · ❌ rojo = incorrecto (con la solución).</div>
+  </div>
+
+  <div class="tips-grid stagger-in">
+    <div class="tip-card">
+      <h3>💡 Cómo usar este cuadernillo</h3>
+      <ul>
+        <li>Repasa los cuadernillos anteriores si es necesario</li>
+        <li>Aprende el vocabulario del tiempo en voz alta</li>
+        <li>Relaciona el clima con las estaciones</li>
+        <li>Pulsa "Comprobar" para autocorregirte</li>
+        <li>Pregunta al profesor si necesitas ayuda</li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h3>🎯 Objetivos de aprendizaje</h3>
+      <ul>
+        <li>Describir el tiempo atmosférico</li>
+        <li>Nombrar las estaciones del año</li>
+        <li>Usar HACE + sustantivo (hace calor)</li>
+        <li>Usar ESTAR + gerundio (está lloviendo)</li>
+        <li>Hablar de temperaturas</li>
+        <li>Conectar clima con actividades y ropa</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ======== SECTION 1 ======== -->
+  <div class="section">
+    <div class="section-title">🌍 12.1 Las estaciones del año</div>
+    <div class="section-subtitle">The seasons / Las cuatro estaciones</div>
+
+    <div class="season-grid stagger-in">
+      <div class="season-card spring">
+        <span class="big-emoji">🌸</span>
+        <span class="season-name">la primavera</span>
+        <span class="season-en">spring</span>
+        <span class="season-months">marzo · abril · mayo</span>
+      </div>
+      <div class="season-card summer">
+        <span class="big-emoji">☀️</span>
+        <span class="season-name">el verano</span>
+        <span class="season-en">summer</span>
+        <span class="season-months">junio · julio · agosto</span>
+      </div>
+      <div class="season-card autumn">
+        <span class="big-emoji">🍂</span>
+        <span class="season-name">el otoño</span>
+        <span class="season-en">autumn / fall</span>
+        <span class="season-months">septiembre · octubre · noviembre</span>
+      </div>
+      <div class="season-card winter">
+        <span class="big-emoji">❄️</span>
+        <span class="season-name">el invierno</span>
+        <span class="season-en">winter</span>
+        <span class="season-months">diciembre · enero · febrero</span>
+      </div>
+    </div>
+
+    <div class="grammar-box">
+      <h4>📝 Los meses del año / The months</h4>
+      <table>
+        <thead><tr><th>Mes</th><th>English</th><th>Mes</th><th>English</th></tr></thead>
+        <tbody>
+          <tr><td>enero</td><td>January</td><td>julio</td><td>July</td></tr>
+          <tr><td>febrero</td><td>February</td><td>agosto</td><td>August</td></tr>
+          <tr><td>marzo</td><td>March</td><td>septiembre</td><td>September</td></tr>
+          <tr><td>abril</td><td>April</td><td>octubre</td><td>October</td></tr>
+          <tr><td>mayo</td><td>May</td><td>noviembre</td><td>November</td></tr>
+          <tr><td>junio</td><td>June</td><td>diciembre</td><td>December</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.84rem;color:#5B21B6;font-weight:700;">💡 Months are NOT capitalised in Spanish / Los meses NO se escriben con mayúscula<br>📅 ¿En qué mes estamos? Estamos en <strong>enero</strong>. / ¿En qué estación? Estamos en <strong>invierno</strong>.</p>
+    </div>
+
+    <!-- EX A: MATCH SEASON-MONTH -->
+    <div class="exercise-label"><div class="badge">A</div> Relaciona el mes con la estación / Match the month to the season</div>
+    <p style="font-size:0.83rem;color:var(--muted);margin-bottom:1rem;font-weight:600;">Haz clic en el mes y luego en su estación / Click a month, then its season</p>
+    <div class="match-container">
+      <div class="match-column">
+        <h5>Mes</h5>
+        <div class="match-item" data-group="m1" data-id="julio" onclick="handleMatch(this)">☀️ julio</div>
+        <div class="match-item" data-group="m1" data-id="noviembre" onclick="handleMatch(this)">🍂 noviembre</div>
+        <div class="match-item" data-group="m1" data-id="febrero" onclick="handleMatch(this)">❄️ febrero</div>
+        <div class="match-item" data-group="m1" data-id="abril" onclick="handleMatch(this)">🌸 abril</div>
+      </div>
+      <div class="match-column">
+        <h5>Estación</h5>
+        <div class="match-item" data-group="m1" data-pair="febrero" onclick="handleMatch(this)">el invierno</div>
+        <div class="match-item" data-group="m1" data-pair="julio" onclick="handleMatch(this)">el verano</div>
+        <div class="match-item" data-group="m1" data-pair="abril" onclick="handleMatch(this)">la primavera</div>
+        <div class="match-item" data-group="m1" data-pair="noviembre" onclick="handleMatch(this)">el otoño</div>
+      </div>
+    </div>
+    <div id="m1-score" class="score-display"></div>
+
+    <hr class="divider">
+
+    <!-- EX B: FILL MONTHS/SEASONS -->
+    <div class="exercise-label"><div class="badge">B</div> Completa con el mes o la estación / Complete with the month or season</div>
+    <p style="font-size:0.83rem;color:var(--muted);margin-bottom:1rem;font-style:italic;font-weight:600;">Banco de palabras: verano · primavera · otoño · invierno · marzo · agosto · diciembre · octubre</p>
+    <div id="ex1b">
+      <div class="exercise-line">
+        <div class="exercise-num">1</div>
+        <span class="exercise-text">La Navidad es en </span>
+        <input class="answer-input" data-answer="diciembre" placeholder="..." style="width:120px;">
+        <span class="exercise-text">. 🎄</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">2</div>
+        <span class="exercise-text">Las vacaciones de verano son en julio y </span>
+        <input class="answer-input" data-answer="agosto" placeholder="..." style="width:110px;">
+        <span class="exercise-text">. ☀️</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">3</div>
+        <span class="exercise-text">En España la primavera empieza en </span>
+        <input class="answer-input" data-answer="marzo" placeholder="..." style="width:100px;">
+        <span class="exercise-text">. 🌸</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">4</div>
+        <span class="exercise-text">Las hojas caen de los árboles en </span>
+        <input class="answer-input" data-answer="otoño" placeholder="..." style="width:100px;">
+        <span class="exercise-text">. 🍂</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">5</div>
+        <span class="exercise-text">Halloween es el 31 de </span>
+        <input class="answer-input" data-answer="octubre" placeholder="..." style="width:110px;">
+        <span class="exercise-text">. 🎃</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">6</div>
+        <span class="exercise-text">Hace mucho frío en </span>
+        <input class="answer-input" data-answer="invierno" placeholder="..." style="width:115px;">
+        <span class="exercise-text">. ❄️</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkFillIn('ex1b')">✅ Comprobar respuestas</button>
+    <div id="ex1b-score" class="score-display"></div>
+  </div>
+
+  <!-- ======== SECTION 2 ======== -->
+  <div class="section">
+    <div class="section-title">☀️ 12.2 El tiempo atmosférico</div>
+    <div class="section-subtitle">Weather vocabulary / Vocabulario del tiempo</div>
+
+    <div class="vocab-grid stagger-in">
+      <div class="vocab-card"><span class="emoji">☀️</span><div class="word">hace sol</div><div class="translation">it's sunny</div></div>
+      <div class="vocab-card"><span class="emoji">🌧️</span><div class="word">llueve / está lloviendo</div><div class="translation">it's raining</div></div>
+      <div class="vocab-card"><span class="emoji">❄️</span><div class="word">nieva / está nevando</div><div class="translation">it's snowing</div></div>
+      <div class="vocab-card"><span class="emoji">💨</span><div class="word">hace viento</div><div class="translation">it's windy</div></div>
+      <div class="vocab-card"><span class="emoji">🌫️</span><div class="word">hay niebla</div><div class="translation">it's foggy</div></div>
+      <div class="vocab-card"><span class="emoji">⛈️</span><div class="word">hay tormenta</div><div class="translation">there's a storm</div></div>
+      <div class="vocab-card"><span class="emoji">🌤️</span><div class="word">está nublado</div><div class="translation">it's cloudy</div></div>
+      <div class="vocab-card"><span class="emoji">🌈</span><div class="word">hay arcoíris</div><div class="translation">there's a rainbow</div></div>
+      <div class="vocab-card"><span class="emoji">🥵</span><div class="word">hace calor</div><div class="translation">it's hot</div></div>
+      <div class="vocab-card"><span class="emoji">🥶</span><div class="word">hace frío</div><div class="translation">it's cold</div></div>
+      <div class="vocab-card"><span class="emoji">😊</span><div class="word">hace buen tiempo</div><div class="translation">the weather's nice</div></div>
+      <div class="vocab-card"><span class="emoji">😟</span><div class="word">hace mal tiempo</div><div class="translation">the weather's bad</div></div>
+    </div>
+
+    <div class="grammar-box">
+      <h4>📝 HACER, ESTAR, HABER — tres verbos para el tiempo</h4>
+      <table>
+        <thead><tr><th>Verbo</th><th>Usos</th><th>Ejemplos</th></tr></thead>
+        <tbody>
+          <tr><td><strong>HACE + sust.</strong></td><td>temperatura y sensaciones</td><td>hace calor / frío / sol / viento / buen tiempo</td></tr>
+          <tr><td><strong>ESTÁ + adj./ger.</strong></td><td>estado del cielo o proceso</td><td>está nublado / despejado / lloviendo / nevando</td></tr>
+          <tr><td><strong>HAY + sust.</strong></td><td>fenómenos presentes</td><td>hay niebla / tormenta / nubes / arcoíris</td></tr>
+          <tr><td><strong>LLUEVE / NIEVA</strong></td><td>verbos impersonales</td><td>hoy llueve mucho / en enero nieva en las montañas</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.84rem;color:#5B21B6;font-weight:700;margin-top:0.5rem;">🌡️ Temperatura: <em>Hace 25 grados. / La temperatura es de 10°C. / Estamos a 30 grados.</em></p>
+    </div>
+
+    <!-- EX C: MC HACE/ESTÁ/HAY -->
+    <div class="exercise-label"><div class="badge">C</div> ¿HACE, ESTÁ o HAY? / Which verb is correct?</div>
+    <div id="ex2c">
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">1</div>
+          <span class="exercise-text">________ mucho viento hoy. 💨</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex2c')">Hace</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex2c')">Está</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex2c')">Hay</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">2</div>
+          <span class="exercise-text">El cielo ________ muy nublado esta mañana. 🌤️</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex2c')">hace</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex2c')">está</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex2c')">hay</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">3</div>
+          <span class="exercise-text">________ niebla en las montañas. 🌫️</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex2c')">Hace</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex2c')">Está</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex2c')">Hay</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">4</div>
+          <span class="exercise-text">________ lloviendo. Coge el paraguas. 🌧️</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex2c')">Hace</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex2c')">Está</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex2c')">Hay</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">5</div>
+          <span class="exercise-text">En agosto ________ mucho calor en España. 🥵</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex2c')">hace</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex2c')">está</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex2c')">hay</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">6</div>
+          <span class="exercise-text">________ una tormenta muy fuerte esta noche. ⛈️</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex2c')">Hace</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex2c')">Está</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex2c')">Hay</button>
+        </div>
+      </div>
+    </div>
+    <div id="ex2c-score" class="score-display"></div>
+
+    <hr class="divider">
+
+    <!-- EX D: FILL WEATHER -->
+    <div class="exercise-label"><div class="badge">D</div> Completa con la expresión del tiempo correcta / Complete with the correct weather expression</div>
+    <p style="font-size:0.83rem;color:var(--muted);margin-bottom:1rem;font-style:italic;font-weight:600;">Banco de palabras: hace sol · está nevando · hace frío · hay tormenta · hace buen tiempo · está nublado</p>
+    <div id="ex2d">
+      <div class="exercise-line">
+        <div class="exercise-num">1</div>
+        <span class="exercise-text">¡Qué bonito día! </span>
+        <input class="answer-input" data-answer="hace sol" placeholder="..." style="width:130px;">
+        <span class="exercise-text"> y el cielo está despejado. ☀️</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">2</div>
+        <span class="exercise-text">En las montañas </span>
+        <input class="answer-input" data-answer="está nevando" placeholder="..." style="width:155px;">
+        <span class="exercise-text">. ¡Podemos esquiar! ❄️</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">3</div>
+        <span class="exercise-text">En enero </span>
+        <input class="answer-input" data-answer="hace frío" placeholder="..." style="width:120px;">
+        <span class="exercise-text"> en toda Europa. 🥶</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">4</div>
+        <span class="exercise-text">No podemos hacer la barbacoa porque </span>
+        <input class="answer-input" data-answer="hay tormenta" placeholder="..." style="width:155px;">
+        <span class="exercise-text">. ⛈️</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">5</div>
+        <span class="exercise-text">El cielo </span>
+        <input class="answer-input" data-answer="está nublado" placeholder="..." style="width:150px;">
+        <span class="exercise-text">. Quizás llueve después. 🌤️</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">6</div>
+        <span class="exercise-text">¡Vamos a la playa! </span>
+        <input class="answer-input" data-answer="hace buen tiempo" placeholder="..." style="width:190px;">
+        <span class="exercise-text">. 🏖️</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkFillIn('ex2d')">✅ Comprobar respuestas</button>
+    <div id="ex2d-score" class="score-display"></div>
+  </div>
+
+  <!-- ======== SECTION 3 ======== -->
+  <div class="section">
+    <div class="section-title">🌡️ 12.3 Las temperaturas</div>
+    <div class="section-subtitle">Talking about temperature / Hablar de grados</div>
+
+    <div class="temp-scale">
+      <span class="temp-chip temp-cold">❄️ bajo 0° → hace mucho frío</span>
+      <span class="temp-chip temp-cold">🥶 0–10° → hace frío</span>
+      <span class="temp-chip temp-mild">😊 10–20° → hace fresco</span>
+      <span class="temp-chip temp-warm">😎 20–30° → hace calor</span>
+      <span class="temp-chip temp-hot">🥵 +30° → hace mucho calor</span>
+    </div>
+
+    <div class="grammar-box">
+      <h4>📝 Preguntar y responder sobre la temperatura</h4>
+      <table>
+        <thead><tr><th>Pregunta</th><th>Respuesta</th></tr></thead>
+        <tbody>
+          <tr><td>¿Qué temperatura hace?</td><td>Hace 25 grados.</td></tr>
+          <tr><td>¿A cuántos grados estamos?</td><td>Estamos a 10 grados bajo cero.</td></tr>
+          <tr><td>¿Cuál es la temperatura?</td><td>La temperatura es de 18°C.</td></tr>
+          <tr><td>¿Hace calor o frío?</td><td>Hace bastante frío hoy.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- EX E: MC TEMPERATURE -->
+    <div class="exercise-label"><div class="badge">E</div> Elige la descripción correcta para cada temperatura / Choose the correct description</div>
+    <div id="ex3e">
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">1</div>
+          <span class="exercise-text">La temperatura es de 35°C en verano. ☀️</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex3e')">Hace frío.</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex3e')">Hace fresco.</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex3e')">Hace mucho calor.</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex3e')">Hace buen tiempo.</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">2</div>
+          <span class="exercise-text">Estamos a -5°C en enero. ❄️</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex3e')">Hace mucho frío.</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex3e')">Hace calor.</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex3e')">Hace fresco.</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex3e')">Hace buen tiempo.</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">3</div>
+          <span class="exercise-text">La temperatura es de 15°C en primavera. 🌸</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex3e')">Hace mucho calor.</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex3e')">Hace fresco.</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex3e')">Hace mucho frío.</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex3e')">Nieva.</button>
+        </div>
+      </div>
+    </div>
+    <div id="ex3e-score" class="score-display"></div>
+  </div>
+
+  <!-- ======== SECTION 4 ======== -->
+  <div class="section">
+    <div class="section-title">👗 12.4 El tiempo y la ropa</div>
+    <div class="section-subtitle">Weather and clothing / ¿Qué ropa llevas?</div>
+
+    <div class="info-box">
+      <strong>👕 Vocabulario de ropa según el tiempo / Clothes for each weather:</strong><br><br>
+      ☀️ <strong>Calor:</strong> el bañador · las sandalias · la camiseta · los shorts · el vestido · las gafas de sol · el sombrero<br>
+      🌧️ <strong>Lluvia:</strong> el impermeable · las botas de agua · el paraguas · el chubasquero<br>
+      ❄️ <strong>Frío:</strong> el abrigo · el jersey · la bufanda · los guantes · el gorro · las botas<br>
+      🌤️ <strong>Fresco:</strong> la chaqueta · los vaqueros · el jersey fino · las zapatillas
+    </div>
+
+    <!-- EX F: MATCH WEATHER-CLOTHES -->
+    <div class="exercise-label"><div class="badge">F</div> Relaciona el tiempo con la ropa adecuada / Match weather with appropriate clothing</div>
+    <div class="match-container">
+      <div class="match-column">
+        <h5>Tiempo</h5>
+        <div class="match-item" data-group="m2" data-id="nieve" onclick="handleMatch(this)">❄️ nieva mucho</div>
+        <div class="match-item" data-group="m2" data-id="calor" onclick="handleMatch(this)">🥵 hace 38 grados</div>
+        <div class="match-item" data-group="m2" data-id="lluvia" onclick="handleMatch(this)">🌧️ llueve mucho</div>
+        <div class="match-item" data-group="m2" data-id="fresco" onclick="handleMatch(this)">😊 hace fresco (15°)</div>
+      </div>
+      <div class="match-column">
+        <h5>Ropa</h5>
+        <div class="match-item" data-group="m2" data-pair="calor" onclick="handleMatch(this)">bañador y gafas de sol</div>
+        <div class="match-item" data-group="m2" data-pair="lluvia" onclick="handleMatch(this)">impermeable y paraguas</div>
+        <div class="match-item" data-group="m2" data-pair="fresco" onclick="handleMatch(this)">chaqueta y vaqueros</div>
+        <div class="match-item" data-group="m2" data-pair="nieve" onclick="handleMatch(this)">abrigo, bufanda y guantes</div>
+      </div>
+    </div>
+    <div id="m2-score" class="score-display"></div>
+
+    <hr class="divider">
+
+    <!-- EX G: FILL CLOTHES -->
+    <div class="exercise-label"><div class="badge">G</div> ¿Qué ropa llevas? / What do you wear?</div>
+    <p style="font-size:0.83rem;color:var(--muted);margin-bottom:1rem;font-style:italic;font-weight:600;">Banco de palabras: abrigo · paraguas · bañador · gorro · camiseta · botas de agua</p>
+    <div id="ex4g">
+      <div class="exercise-line">
+        <div class="exercise-num">1</div>
+        <span class="exercise-text">Si vas a la playa, llevas el </span>
+        <input class="answer-input" data-answer="bañador" placeholder="..." style="width:120px;">
+        <span class="exercise-text">. 🏖️</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">2</div>
+        <span class="exercise-text">Cuando llueve, necesitas el </span>
+        <input class="answer-input" data-answer="paraguas" placeholder="..." style="width:120px;">
+        <span class="exercise-text">. ☂️</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">3</div>
+        <span class="exercise-text">En invierno llevas el </span>
+        <input class="answer-input" data-answer="abrigo" placeholder="..." style="width:100px;">
+        <span class="exercise-text"> para no tener frío. 🧥</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">4</div>
+        <span class="exercise-text">Cuando nieva, llevas el </span>
+        <input class="answer-input" data-answer="gorro" placeholder="..." style="width:100px;">
+        <span class="exercise-text"> en la cabeza. 🧢</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">5</div>
+        <span class="exercise-text">En verano, cuando hace calor, llevas una </span>
+        <input class="answer-input" data-answer="camiseta" placeholder="..." style="width:120px;">
+        <span class="exercise-text">. 👕</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">6</div>
+        <span class="exercise-text">Para caminar bajo la lluvia llevas </span>
+        <input class="answer-input" data-answer="botas de agua" placeholder="..." style="width:160px;">
+        <span class="exercise-text">. 🥾</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkFillIn('ex4g')">✅ Comprobar respuestas</button>
+    <div id="ex4g-score" class="score-display"></div>
+  </div>
+
+  <!-- ======== SECTION 5 ======== -->
+  <div class="section">
+    <div class="section-title">📖 12.5 Lectura y comprensión</div>
+    <div class="section-subtitle">Reading comprehension / Lee y responde</div>
+
+    <div class="dialogue">
+      <strong>El tiempo en España</strong><br><br>
+      España es un país con climas muy variados. En el norte, como en el País Vasco y Galicia, llueve mucho durante todo el año y las temperaturas son suaves. En invierno hace frío y en verano no hace mucho calor. Normalmente está nublado y hace viento.<br><br>
+      En el centro del país, como en Madrid, los inviernos son muy fríos con temperaturas bajo cero y los veranos son muy calurosos, con temperaturas de 35 o 40 grados. En primavera y otoño el tiempo es agradable y hace fresco.<br><br>
+      En el sur, como en Andalucía, hace mucho calor en verano, con temperaturas de hasta 45 grados en Sevilla. Los inviernos son suaves y soleados.<br><br>
+      En la costa mediterránea, como en Valencia y Barcelona, el clima es muy agradable. Los veranos son calurosos pero no tan extremos como en el interior. En invierno hace frío pero raramente nieva en la ciudad.<br><br>
+      ¿Y en tu país? ¿Cómo es el clima donde vives tú?
+    </div>
+
+    <!-- EX H: COMPREHENSION MC -->
+    <div class="exercise-label"><div class="badge">H</div> Preguntas de comprensión / Comprehension questions</div>
+    <div id="ex5h">
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">1</div>
+          <span class="exercise-text">¿En qué región de España llueve mucho durante todo el año?</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">En el sur</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex5h')">En el norte</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">En el centro</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">En el mediterráneo</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">2</div>
+          <span class="exercise-text">¿Qué temperatura puede alcanzar Sevilla en verano?</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">35 grados</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">40 grados</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex5h')">hasta 45 grados</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">30 grados</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">3</div>
+          <span class="exercise-text">¿Cómo es el clima en Madrid en invierno?</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">suave y soleado</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">lluvioso y húmedo</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex5h')">muy frío, con temperaturas bajo cero</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">caluroso y seco</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">4</div>
+          <span class="exercise-text">¿Qué tiene en común la costa mediterránea con el sur de España?</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">Nieva mucho en invierno</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex5h')">Los inviernos son suaves</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">Hace 45 grados en verano</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">Llueve durante todo el año</button>
+        </div>
+      </div>
+    </div>
+    <div id="ex5h-score" class="score-display"></div>
+  </div>
+
+  <!-- ======== SECTION 6 ======== -->
+  <div class="section">
+    <div class="section-title">✍️ 12.6 Práctica final</div>
+    <div class="section-subtitle">Final practice / Traducción y producción escrita</div>
+
+    <!-- EX I: TRANSLATE -->
+    <div class="exercise-label"><div class="badge">I</div> Traduce al español / Translate to Spanish</div>
+    <div id="ex6i">
+      <div class="exercise-line">
+        <div class="exercise-num">1</div>
+        <span class="exercise-text">It's very cold today. → </span>
+        <input class="answer-input" data-answer="Hace mucho frío hoy" placeholder="..." style="width:230px;">
+        <span class="exercise-text">.</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">2</div>
+        <span class="exercise-text">It's snowing in the mountains. → </span>
+        <input class="answer-input" data-answer="Está nevando en las montañas" placeholder="..." style="width:285px;">
+        <span class="exercise-text">.</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">3</div>
+        <span class="exercise-text">What's the weather like? → ¿</span>
+        <input class="answer-input" data-answer="Qué tiempo hace" placeholder="..." style="width:200px;">
+        <span class="exercise-text">?</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">4</div>
+        <span class="exercise-text">In summer it's hot and sunny. → En verano </span>
+        <input class="answer-input" data-answer="hace calor y sol" placeholder="..." style="width:215px;">
+        <span class="exercise-text">.</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">5</div>
+        <span class="exercise-text">There's fog this morning. → </span>
+        <input class="answer-input" data-answer="Hay niebla esta mañana" placeholder="..." style="width:240px;">
+        <span class="exercise-text">.</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkFillIn('ex6i')">✅ Comprobar respuestas</button>
+    <div id="ex6i-score" class="score-display"></div>
+
+    <hr class="divider">
+
+    <!-- EX J: WEATHER REPORT -->
+    <div class="exercise-label"><div class="badge">J</div> Escribe un parte meteorológico / Write a weather forecast</div>
+    <p style="font-size:0.83rem;color:var(--muted);margin-bottom:0.8rem;font-weight:600;font-style:italic;">Imagine you are a TV weather presenter. Describe the weather for 3 different cities this week.<br>Imagina que eres presentador/a del tiempo. Describe el tiempo de 3 ciudades distintas esta semana.</p>
+    <textarea class="open-area" placeholder="Buenas tardes. Aquí el tiempo para esta semana:
+En Madrid, esta semana...
+En Barcelona...
+En Sevilla..."></textarea>
+
+    <hr class="divider">
+
+    <!-- EX K: DESCRIBE YOUR CLIMATE -->
+    <div class="exercise-label"><div class="badge">K</div> Describe el clima de tu país / Describe the climate of your country</div>
+    <p style="font-size:0.83rem;color:var(--muted);margin-bottom:0.8rem;font-weight:600;font-style:italic;">Write 50-60 words. Include all four seasons, temperatures, and what clothes you wear.<br>Escribe 50-60 palabras. Incluye las cuatro estaciones, temperaturas y qué ropa usas.</p>
+    <textarea class="open-area" placeholder="En mi país el clima es...
+En invierno...
+En verano...
+Mi estación favorita es..."></textarea>
+  </div>
+
+  <!-- SELF-CHECK -->
+  <div class="self-check">
+    <h3>✅ Autoevaluación / Self-check</h3>
+    <p style="font-size:0.84rem;color:#065F46;margin-bottom:1rem;font-weight:600;">Haz clic en el emoji que representa tu nivel / Click the emoji that represents your level:</p>
+    <div class="check-item">
+      <p>Puedo nombrar las estaciones y los meses / I can name seasons and months</p>
+      <div class="emoji-options">
+        <button class="emoji-btn" onclick="selectEmoji(this)">😀</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">🙂</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">😐</button>
+      </div>
+    </div>
+    <div class="check-item">
+      <p>Puedo describir el tiempo atmosférico / I can describe the weather</p>
+      <div class="emoji-options">
+        <button class="emoji-btn" onclick="selectEmoji(this)">😀</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">🙂</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">😐</button>
+      </div>
+    </div>
+    <div class="check-item">
+      <p>Puedo usar HACE / ESTÁ / HAY correctamente / I can use HACE / ESTÁ / HAY correctly</p>
+      <div class="emoji-options">
+        <button class="emoji-btn" onclick="selectEmoji(this)">😀</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">🙂</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">😐</button>
+      </div>
+    </div>
+    <div class="check-item">
+      <p>Puedo hablar de temperaturas / I can talk about temperatures</p>
+      <div class="emoji-options">
+        <button class="emoji-btn" onclick="selectEmoji(this)">😀</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">🙂</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">😐</button>
+      </div>
+    </div>
+    <div class="check-item">
+      <p>Puedo relacionar el tiempo con la ropa / I can link weather with clothing</p>
+      <div class="emoji-options">
+        <button class="emoji-btn" onclick="selectEmoji(this)">😀</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">🙂</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">😐</button>
+      </div>
+    </div>
+    <div class="check-item">
+      <p>Puedo describir el clima de mi país / I can describe my country's climate</p>
+      <div class="emoji-options">
+        <button class="emoji-btn" onclick="selectEmoji(this)">😀</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">🙂</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">😐</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="congrats">
+    <h2>🎉 ¡Excelente trabajo! / Excellent work!</h2>
+    <p>Has completado el Cuadernillo 12 / You have completed Cuadernillo 12!</p>
+    <div class="next-badge">📅 Cuadernillo 13 → El pasado / The Past (Pretérito Indefinido)</div>
+  </div>
+
+</div>
+
+<script>
+// ===================== MATCH =====================
+let matchState = {};
+function handleMatch(item) {
+  const group = item.dataset.group, id = item.dataset.id, pair = item.dataset.pair;
+  if (item.classList.contains('matched-correct')) return;
+  if (!matchState[group]) matchState[group] = { selected: null, rightSelected: null, score: 0, total: 4 };
+  const state = matchState[group];
+  const isLeft = id !== undefined && pair === undefined;
+  if (isLeft) {
+    if (state.selected) state.selected.el.classList.remove('selected');
+    item.classList.add('selected');
+    state.selected = { el: item, id, side: 'left' };
+    if (state.rightSelected) tryMatch(group);
+  } else {
+    if (state.rightSelected) state.rightSelected.el.classList.remove('selected');
+    item.classList.add('selected');
+    state.rightSelected = { el: item, pair, side: 'right' };
+    if (state.selected) tryMatch(group);
+  }
+}
+function tryMatch(group) {
+  const state = matchState[group];
+  const left = state.selected, right = state.rightSelected;
+  if (!left || !right) return;
+  if (left.id === right.pair) {
+    left.el.classList.remove('selected'); right.el.classList.remove('selected');
+    left.el.classList.add('matched-correct'); right.el.classList.add('matched-correct');
+    left.el.innerHTML += ' ✅'; right.el.innerHTML += ' ✅';
+    state.score++; updateTotalScore();
+  } else {
+    left.el.classList.remove('selected'); right.el.classList.remove('selected');
+    left.el.classList.add('matched-wrong'); right.el.classList.add('matched-wrong');
+    setTimeout(() => { left.el.classList.remove('matched-wrong'); right.el.classList.remove('matched-wrong'); }, 800);
+  }
+  state.selected = null; state.rightSelected = null;
+  const scoreEl = document.getElementById(group + '-score');
+  if (scoreEl && state.score === state.total) {
+    scoreEl.innerHTML = '🎉 ¡Perfecto! ' + state.score + '/' + state.total;
+    scoreEl.classList.add('visible');
+  }
+}
+
+// ===================== FILL-IN =====================
+function normalizeAnswer(str) {
+  return str.trim().toLowerCase()
+    .replace(/á/g,'a').replace(/é/g,'e').replace(/í/g,'i').replace(/ó/g,'o').replace(/ú/g,'u')
+    .replace(/ü/g,'u').replace(/ñ/g,'n');
+}
+function checkFillIn(sectionId) {
+  const section = document.getElementById(sectionId);
+  const inputs = section.querySelectorAll('.answer-input');
+  let correct = 0;
+  inputs.forEach(input => {
+    const userAnswer = normalizeAnswer(input.value);
+    const correctAnswer = normalizeAnswer(input.dataset.answer);
+    const line = input.closest('.exercise-line');
+    const feedbackIcon = line.querySelector('.feedback-icon');
+    const hintText = line.querySelector('.hint-text');
+    input.classList.remove('correct','wrong');
+    feedbackIcon.classList.remove('visible'); hintText.classList.remove('visible');
+    if (userAnswer === correctAnswer) {
+      input.classList.add('correct'); feedbackIcon.textContent = '✅'; feedbackIcon.classList.add('visible'); correct++;
+    } else if (userAnswer !== '') {
+      input.classList.add('wrong'); feedbackIcon.textContent = '❌'; feedbackIcon.classList.add('visible');
+      hintText.textContent = '→ ' + input.dataset.answer; hintText.classList.add('visible');
+    } else { feedbackIcon.textContent = '❓'; feedbackIcon.classList.add('visible'); }
+  });
+  const filledCount = Array.from(inputs).filter(i => i.value.trim() !== '').length;
+  if (filledCount > 0) {
+    const scoreEl = document.getElementById(sectionId + '-score');
+    const pct = Math.round((correct / inputs.length) * 100);
+    const emoji = pct === 100 ? '🎉' : pct >= 70 ? '👍' : '💪';
+    scoreEl.innerHTML = emoji + ' ' + correct + '/' + inputs.length + ' correctas (' + pct + '%)';
+    scoreEl.classList.add('visible');
+    updateTotalScore();
+  }
+}
+
+// ===================== MC =====================
+const mcScores = {};
+function checkMC(btn, sectionId) {
+  const parent = btn.closest('.exercise-line');
+  const buttons = parent.querySelectorAll('.mc-option');
+  if (!mcScores[sectionId]) mcScores[sectionId] = { correct: 0, total: 0, answered: new Set() };
+  const questionId = Array.from(parent.parentElement.querySelectorAll('.exercise-line')).indexOf(parent);
+  if (mcScores[sectionId].answered.has(questionId)) return;
+  mcScores[sectionId].answered.add(questionId);
+  mcScores[sectionId].total++;
+  const isCorrect = btn.dataset.correct === 'true';
+  if (isCorrect) { btn.classList.add('correct'); mcScores[sectionId].correct++; }
+  else { btn.classList.add('wrong'); buttons.forEach(b => { if (b.dataset.correct === 'true') b.classList.add('reveal-correct'); }); }
+  buttons.forEach(b => { b.style.pointerEvents = 'none'; });
+  const scoreEl = document.getElementById(sectionId + '-score');
+  const s = mcScores[sectionId];
+  const pct = Math.round((s.correct / s.total) * 100);
+  const emoji = pct === 100 ? '🎉' : pct >= 70 ? '👍' : '💪';
+  scoreEl.innerHTML = emoji + ' ' + s.correct + '/' + s.total + ' correctas (' + pct + '%)';
+  scoreEl.classList.add('visible');
+  updateTotalScore();
+}
+
+// ===================== TOTAL SCORE =====================
+function updateTotalScore() {
+  let totalCorrect = 0, totalPossible = 0;
+  ['ex1b','ex2d','ex4g','ex6i'].forEach(id => {
+    const s = document.getElementById(id);
+    if (s) s.querySelectorAll('.answer-input').forEach(input => {
+      if (input.value.trim() !== '') { totalPossible++; if (input.classList.contains('correct')) totalCorrect++; }
+    });
+  });
+  Object.values(mcScores).forEach(s => { totalCorrect += s.correct; totalPossible += s.total; });
+  Object.values(matchState).forEach(s => { totalCorrect += s.score; totalPossible += s.total; });
+  const pct = totalPossible > 0 ? Math.round((totalCorrect / totalPossible) * 100) : 0;
+  document.getElementById('totalScore').textContent = pct + '%';
+  const cont = document.querySelector('.total-score-container');
+  cont.style.borderColor = pct >= 80 ? '#22C55E' : pct >= 60 ? '#F59E0B' : '#0EA5E9';
+}
+
+// ===================== EMOJI =====================
+function selectEmoji(btn) {
+  const group = btn.closest('.emoji-options');
+  group.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+</script>
+</body>
+</html>

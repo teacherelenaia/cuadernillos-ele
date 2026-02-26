@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌅 MI DÍA A DÍA - Cuadernillo 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--primary:#F97316;--secondary:#EAB308;--accent:#22C55E;--green:#22C55E;--red:#EF4444;--dark:#7C2D12;--light:#FFF7ED;--text:#1E293B;--muted:#64748B;--border:#FED7AA;--correct-bg:#DCFCE7;--correct-border:#22C55E;--wrong-bg:#FEE2E2;--wrong-border:#EF4444;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Nunito',sans-serif;background:var(--light);color:var(--text);line-height:1.6;}
+  .header{background:linear-gradient(135deg,#C2410C 0%,#F97316 50%,#EAB308 100%);padding:2.5rem 2rem 3rem;text-align:center;position:relative;overflow:hidden;}
+  .header::after{content:'';position:absolute;bottom:-20px;left:0;right:0;height:42px;background:var(--light);border-radius:50% 50% 0 0/42px 42px 0 0;}
+  .header-badge{display:inline-block;background:rgba(255,255,255,.22);color:white;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:.3rem 1rem;border-radius:999px;margin-bottom:.8rem;border:1px solid rgba(255,255,255,.35);}
+  .header h1{font-family:'Baloo 2',cursive;font-size:clamp(2rem,6vw,3.4rem);font-weight:800;color:white;text-shadow:3px 3px 0 rgba(0,0,0,.15);margin-bottom:.3rem;}
+  .header p{color:rgba(255,255,255,.9);font-size:1.05rem;font-weight:600;margin-bottom:1.5rem;}
+  .student-info{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1rem;}
+  .info-field{background:rgba(255,255,255,.92);border-radius:12px;padding:.45rem 1.1rem;display:flex;align-items:center;gap:.5rem;font-size:.88rem;font-weight:700;color:var(--dark);}
+  .info-field span{color:var(--muted);font-weight:600;}
+  .info-field input{border:none;outline:none;background:transparent;font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:700;color:var(--dark);width:120px;}
+  .container{max-width:900px;margin:0 auto;padding:2rem 1.5rem 4rem;}
+  .tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:2rem;}
+  @media(max-width:600px){.tips-grid{grid-template-columns:1fr;}}
+  .tip-card{background:white;border-radius:16px;padding:1.4rem;border:2px solid var(--border);}
+  .tip-card h3{font-family:'Baloo 2',cursive;font-size:1rem;font-weight:700;margin-bottom:.7rem;}
+  .tip-card ul{list-style:none;}
+  .tip-card ul li{padding:.22rem 0;font-size:.88rem;display:flex;align-items:flex-start;gap:.4rem;}
+  .tip-card ul li::before{content:'•';color:var(--primary);font-weight:900;}
+  .section{background:white;border-radius:20px;padding:2rem;margin-bottom:2rem;border:2px solid #E2E8F0;box-shadow:0 4px 20px rgba(0,0,0,.05);position:relative;overflow:hidden;}
+  .section::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--primary),var(--secondary),var(--accent));}
+  .section-title{font-family:'Baloo 2',cursive;font-size:1.5rem;font-weight:800;color:var(--dark);display:flex;align-items:center;gap:.6rem;margin-bottom:.3rem;}
+  .section-subtitle{font-size:.88rem;color:var(--muted);margin-bottom:1.5rem;font-weight:600;}
+  .grammar-box{background:linear-gradient(135deg,#EDE9FE,#DDD6FE);border:2px solid #8B5CF6;border-radius:14px;padding:1.3rem 1.5rem;margin-bottom:1.5rem;}
+  .grammar-box h4{font-family:'Baloo 2',cursive;color:#5B21B6;font-size:1rem;font-weight:800;margin-bottom:.8rem;}
+  table{width:100%;border-collapse:collapse;margin-bottom:1.1rem;font-size:.9rem;}
+  th{background:linear-gradient(135deg,#7C2D12,#9A3412);color:white;padding:.65rem 1rem;text-align:left;font-weight:700;font-size:.83rem;}
+  th:first-child{border-radius:8px 0 0 0;}th:last-child{border-radius:0 8px 0 0;}
+  td{padding:.6rem 1rem;border-bottom:1px solid #E2E8F0;vertical-align:middle;}
+  tr:nth-child(even) td{background:#F8FAFC;}tr:last-child td{border-bottom:none;}
+  .vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.7rem;margin-bottom:1.5rem;}
+  .vocab-card{background:linear-gradient(135deg,#FFF7ED,#FFEDD5);border:2px solid #FED7AA;border-radius:12px;padding:.7rem;text-align:center;transition:transform .2s;}
+  .vocab-card:hover{transform:translateY(-2px);}
+  .vocab-card .emoji{font-size:1.9rem;display:block;margin-bottom:.2rem;}
+  .vocab-card .word{font-weight:800;font-size:.82rem;color:var(--dark);}
+  .vocab-card .translation{font-size:.7rem;color:var(--muted);font-weight:600;}
+  .exercise-label{font-family:'Baloo 2',cursive;font-size:1rem;font-weight:700;color:var(--primary);margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem;}
+  .exercise-label .badge{background:var(--primary);color:white;padding:.18rem .65rem;border-radius:999px;font-size:.78rem;font-weight:800;}
+  .exercise-line{display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem;flex-wrap:wrap;}
+  .exercise-num{background:var(--dark);color:white;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;flex-shrink:0;}
+  .exercise-text{font-size:.93rem;color:var(--text);}
+  .answer-input{border:2px solid #E2E8F0;border-radius:8px;padding:.33rem .75rem;font-family:'Nunito',sans-serif;font-size:.93rem;font-weight:700;outline:none;width:140px;transition:border-color .2s,background .2s;background:#F8FAFC;}
+  .answer-input:focus{border-color:var(--primary);background:white;}
+  .answer-input.correct{border-color:var(--correct-border)!important;background:var(--correct-bg)!important;color:#166534;}
+  .answer-input.wrong{border-color:var(--wrong-border)!important;background:var(--wrong-bg)!important;color:#991B1B;}
+  .feedback-icon{font-size:1.1rem;opacity:0;transition:opacity .2s;}
+  .feedback-icon.visible{opacity:1;}
+  .hint-text{font-size:.78rem;color:#991B1B;font-weight:700;opacity:0;transition:opacity .2s;}
+  .hint-text.visible{opacity:1;}
+  .check-btn{background:linear-gradient(135deg,var(--primary),#C2410C);color:white;border:none;border-radius:12px;padding:.55rem 1.4rem;font-family:'Baloo 2',cursive;font-size:.98rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:.4rem;margin-top:.9rem;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 12px rgba(249,115,22,.28);}
+  .check-btn:hover{transform:translateY(-2px);}
+  .score-display{display:none;background:linear-gradient(135deg,#ECFDF5,#D1FAE5);border:2px solid var(--green);border-radius:12px;padding:.7rem 1.1rem;margin-top:.7rem;font-weight:700;color:#065F46;font-size:.92rem;align-items:center;gap:.4rem;}
+  .score-display.visible{display:flex;}
+  .mc-options{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin:.4rem 0 .4rem 2rem;}
+  @media(max-width:500px){.mc-options{grid-template-columns:1fr;}}
+  .mc-option{padding:.42rem .85rem;border:2px solid #E2E8F0;border-radius:10px;cursor:pointer;font-size:.86rem;font-weight:700;transition:all .15s;background:white;text-align:left;}
+  .mc-option:hover{border-color:var(--primary);background:#FFF7ED;}
+  .mc-option.correct{border-color:var(--green);background:var(--correct-bg);color:#166534;pointer-events:none;}
+  .mc-option.wrong{border-color:var(--red);background:var(--wrong-bg);color:#991B1B;pointer-events:none;}
+  .mc-option.reveal-correct{border-color:var(--green);background:var(--correct-bg);color:#166534;}
+  .open-area{width:100%;border:2px solid #E2E8F0;border-radius:12px;padding:.8rem 1rem;font-family:'Nunito',sans-serif;font-size:.93rem;min-height:88px;resize:vertical;outline:none;line-height:1.6;}
+  .open-area:focus{border-color:var(--primary);}
+  .self-check{background:linear-gradient(135deg,#F0FDF4,#DCFCE7);border:2px solid var(--green);border-radius:16px;padding:1.5rem;margin-bottom:2rem;}
+  .self-check h3{font-family:'Baloo 2',cursive;font-size:1.2rem;font-weight:800;color:#065F46;margin-bottom:1rem;}
+  .check-item{display:flex;align-items:center;justify-content:space-between;padding:.55rem 0;border-bottom:1px solid rgba(34,197,94,.2);gap:1rem;flex-wrap:wrap;}
+  .check-item:last-child{border-bottom:none;}
+  .check-item p{font-size:.88rem;font-weight:600;color:#065F46;}
+  .emoji-options{display:flex;gap:.45rem;}
+  .emoji-btn{font-size:1.35rem;cursor:pointer;padding:.18rem .35rem;border-radius:8px;transition:transform .15s;border:2px solid transparent;background:none;line-height:1;}
+  .emoji-btn:hover{transform:scale(1.2);}
+  .emoji-btn.selected{background:rgba(34,197,94,.15);border-color:var(--green);}
+  .autocorrect-banner{background:linear-gradient(135deg,#EDE9FE,#DDD6FE);border:2px solid #8B5CF6;border-radius:14px;padding:1rem 1.4rem;margin-bottom:2rem;display:flex;align-items:center;gap:1rem;font-size:.9rem;font-weight:600;color:#4C1D95;}
+  .autocorrect-banner .icon{font-size:1.8rem;flex-shrink:0;}
+  .total-score-container{position:fixed;top:1rem;right:1rem;background:white;border:3px solid var(--primary);border-radius:16px;padding:.65rem 1.1rem;box-shadow:0 6px 24px rgba(249,115,22,.18);z-index:100;text-align:center;min-width:95px;}
+  .score-label{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+  .score-number{font-family:'Baloo 2',cursive;font-size:1.75rem;font-weight:800;color:var(--primary);line-height:1;}
+  .congrats{background:linear-gradient(135deg,var(--primary),var(--secondary));color:white;border-radius:20px;padding:2.5rem;text-align:center;margin-bottom:2rem;}
+  .congrats h2{font-family:'Baloo 2',cursive;font-size:2rem;font-weight:800;margin-bottom:.5rem;}
+  .congrats p{font-size:1.05rem;opacity:.92;font-weight:600;}
+  .next-badge{display:inline-block;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.45);color:white;padding:.55rem 1.4rem;border-radius:999px;font-weight:800;font-size:1rem;margin-top:1rem;}
+  hr.divider{border:none;border-top:2px solid #E2E8F0;margin:1.5rem 0;}
+  @media(max-width:600px){.total-score-container{top:auto;bottom:1rem;right:1rem;}.section{padding:1.3rem;}.container{padding:1.2rem 1rem 4rem;}}
+</style>
+</head>
+<body>
+<div class="total-score-container"><div class="score-label">Puntuación</div><div class="score-number" id="totalScore">0%</div></div>
+<div class="header">
+  <div class="header-badge">Cuadernillo 3 · Nivel A1</div>
+  <h1>🌅 MI DÍA A DÍA ⏰</h1>
+  <p>Español para Extranjeros - Daily Routines</p>
+  <div class="student-info">
+    <div class="info-field"><span>Nombre:</span><input type="text" placeholder="Tu nombre aquí"></div>
+    <div class="info-field"><span>País:</span><input type="text" placeholder="Tu país"></div>
+    <div class="info-field"><span>Fecha:</span><input type="text" placeholder="dd/mm/aaaa"></div>
+  </div>
+</div>
+<div class="container">
+  <div class="autocorrect-banner"><span class="icon">🤖</span><div><strong>¡Cuadernillo autocorregible!</strong> Escribe tu respuesta y pulsa <em>Comprobar</em>. ✅ verde = correcto · ❌ rojo = incorrecto.</div></div>
+  <div class="tips-grid">
+    <div class="tip-card"><h3>💡 Cómo usar este cuadernillo</h3><ul><li>Repasa los cuadernillos 1 y 2 si es necesario</li><li>Practica diciendo las horas en voz alta</li><li>Describe tu rutina diaria real</li><li>Pulsa "Comprobar" para autocorregirte</li></ul></div>
+    <div class="tip-card"><h3>🎯 Objetivos de aprendizaje</h3><ul><li>Describir tu rutina diaria</li><li>Decir la hora en español</li><li>Los días de la semana</li><li>Verbos -AR regulares</li><li>Expresiones de frecuencia</li></ul></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">⏰ 3.1 La rutina diaria</div>
+    <div class="section-subtitle">Daily routine vocabulary / Actividades del día</div>
+    <div class="vocab-grid">
+      <div class="vocab-card"><span class="emoji">⏰</span><div class="word">levantarse</div><div class="translation">to get up</div></div>
+      <div class="vocab-card"><span class="emoji">🚿</span><div class="word">ducharse</div><div class="translation">to shower</div></div>
+      <div class="vocab-card"><span class="emoji">🍳</span><div class="word">desayunar</div><div class="translation">to have breakfast</div></div>
+      <div class="vocab-card"><span class="emoji">🎒</span><div class="word">ir al colegio</div><div class="translation">to go to school</div></div>
+      <div class="vocab-card"><span class="emoji">📚</span><div class="word">estudiar</div><div class="translation">to study</div></div>
+      <div class="vocab-card"><span class="emoji">🍽️</span><div class="word">comer</div><div class="translation">to have lunch</div></div>
+      <div class="vocab-card"><span class="emoji">🏃</span><div class="word">hacer deporte</div><div class="translation">to do sport</div></div>
+      <div class="vocab-card"><span class="emoji">📺</span><div class="word">ver la tele</div><div class="translation">to watch TV</div></div>
+      <div class="vocab-card"><span class="emoji">🍽️</span><div class="word">cenar</div><div class="translation">to have dinner</div></div>
+      <div class="vocab-card"><span class="emoji">😴</span><div class="word">acostarse</div><div class="translation">to go to bed</div></div>
+    </div>
+    <div class="exercise-label"><div class="badge">A</div> Ordena las actividades del día (1=primero, 5=último)</div>
+    <div id="ex1a">
+      <div class="exercise-line"><div class="exercise-num">1</div><span class="exercise-text">desayunar → número </span><input class="answer-input" data-answer="2" placeholder="..." style="width:80px;"><span class="exercise-text"> del día</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">2</div><span class="exercise-text">acostarse → número </span><input class="answer-input" data-answer="5" placeholder="..." style="width:80px;"><span class="exercise-text"> del día</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">3</div><span class="exercise-text">levantarse → número </span><input class="answer-input" data-answer="1" placeholder="..." style="width:80px;"><span class="exercise-text"> del día</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">4</div><span class="exercise-text">cenar → número </span><input class="answer-input" data-answer="4" placeholder="..." style="width:80px;"><span class="exercise-text"> del día</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">5</div><span class="exercise-text">comer → número </span><input class="answer-input" data-answer="3" placeholder="..." style="width:80px;"><span class="exercise-text"> del día</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+    </div>
+    <button class="check-btn" onclick="checkFillIn('ex1a')">✅ Comprobar respuestas</button>
+    <div id="ex1a-score" class="score-display"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🕐 3.2 La hora</div>
+    <div class="section-subtitle">Telling the time / ¿Qué hora es?</div>
+    <div class="grammar-box"><h4>📝 Cómo decir la hora / How to tell the time</h4>
+      <table><thead><tr><th>Hora</th><th>En español</th></tr></thead><tbody>
+        <tr><td>1:00</td><td>Es la <strong>una</strong></td></tr>
+        <tr><td>2:00</td><td>Son las <strong>dos</strong></td></tr>
+        <tr><td>3:15</td><td>Son las tres <strong>y cuarto</strong></td></tr>
+        <tr><td>4:30</td><td>Son las cuatro <strong>y media</strong></td></tr>
+        <tr><td>5:45</td><td>Son las <strong>seis menos cuarto</strong></td></tr>
+        <tr><td>12:00</td><td>Son las <strong>doce</strong> / Es <strong>mediodía</strong></td></tr>
+      </tbody></table>
+      <p style="font-size:.84rem;color:#5B21B6;font-weight:700;">💡 ¿A qué hora? → A las dos. / A la una. / ¿Qué hora es? → Son las tres.</p>
+    </div>
+    <div class="exercise-label"><div class="badge">B</div> Completa con la hora correcta</div>
+    <div id="ex2b">
+      <div class="exercise-line"><div class="exercise-num">1</div><span class="exercise-text">7:00 → Son las </span><input class="answer-input" data-answer="siete" placeholder="..." style="width:100px;"><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">2</div><span class="exercise-text">1:00 → Es la </span><input class="answer-input" data-answer="una" placeholder="..." style="width:90px;"><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">3</div><span class="exercise-text">3:30 → Son las tres y </span><input class="answer-input" data-answer="media" placeholder="..." style="width:100px;"><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">4</div><span class="exercise-text">6:15 → Son las seis y </span><input class="answer-input" data-answer="cuarto" placeholder="..." style="width:100px;"><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">5</div><span class="exercise-text">10:45 → Son las </span><input class="answer-input" data-answer="once menos cuarto" placeholder="..." style="width:200px;"><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+    </div>
+    <button class="check-btn" onclick="checkFillIn('ex2b')">✅ Comprobar respuestas</button>
+    <div id="ex2b-score" class="score-display"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📅 3.3 Los días de la semana</div>
+    <div class="section-subtitle">Days of the week / De lunes a domingo</div>
+    <div class="grammar-box"><h4>📝 Los días / The days</h4>
+      <table><thead><tr><th>Día</th><th>English</th><th>Día</th><th>English</th></tr></thead><tbody>
+        <tr><td>lunes</td><td>Monday</td><td>viernes</td><td>Friday</td></tr>
+        <tr><td>martes</td><td>Tuesday</td><td>sábado</td><td>Saturday</td></tr>
+        <tr><td>miércoles</td><td>Wednesday</td><td>domingo</td><td>Sunday</td></tr>
+        <tr><td>jueves</td><td>Thursday</td><td>–</td><td>–</td></tr>
+      </tbody></table>
+      <p style="font-size:.84rem;color:#5B21B6;font-weight:700;">💡 Los días NO se escriben con mayúscula · El fin de semana = sábado + domingo</p>
+    </div>
+    <div class="exercise-label"><div class="badge">C</div> Completa la secuencia</div>
+    <div id="ex3c">
+      <div class="exercise-line"><div class="exercise-num">1</div><span class="exercise-text">lunes → martes → </span><input class="answer-input" data-answer="miércoles" placeholder="..." style="width:130px;"><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">2</div><span class="exercise-text">jueves → </span><input class="answer-input" data-answer="viernes" placeholder="..." style="width:110px;"><span class="exercise-text"> → sábado</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">3</div><span class="exercise-text">sábado → </span><input class="answer-input" data-answer="domingo" placeholder="..." style="width:115px;"><span class="exercise-text"> → lunes</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">4</div><span class="exercise-text">Los días del fin de semana son sábado y </span><input class="answer-input" data-answer="domingo" placeholder="..." style="width:115px;"><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+    </div>
+    <button class="check-btn" onclick="checkFillIn('ex3c')">✅ Comprobar respuestas</button>
+    <div id="ex3c-score" class="score-display"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">✏️ 3.4 Verbos -AR regulares</div>
+    <div class="section-subtitle">Regular -AR verbs / Hablar, trabajar, estudiar...</div>
+    <div class="grammar-box"><h4>📝 Conjugación verbos -AR / HABLAR (to speak)</h4>
+      <table><thead><tr><th>Pronombre</th><th>HABLAR</th><th>ESTUDIAR</th><th>TRABAJAR</th></tr></thead><tbody>
+        <tr><td>Yo</td><td>habl<strong>o</strong></td><td>estudi<strong>o</strong></td><td>trabaj<strong>o</strong></td></tr>
+        <tr><td>Tú</td><td>habl<strong>as</strong></td><td>estudi<strong>as</strong></td><td>trabaj<strong>as</strong></td></tr>
+        <tr><td>Él/Ella</td><td>habl<strong>a</strong></td><td>estudi<strong>a</strong></td><td>trabaj<strong>a</strong></td></tr>
+        <tr><td>Nosotros</td><td>habl<strong>amos</strong></td><td>estudi<strong>amos</strong></td><td>trabaj<strong>amos</strong></td></tr>
+        <tr><td>Vosotros</td><td>habl<strong>áis</strong></td><td>estudi<strong>áis</strong></td><td>trabaj<strong>áis</strong></td></tr>
+        <tr><td>Ellos</td><td>habl<strong>an</strong></td><td>estudi<strong>an</strong></td><td>trabaj<strong>an</strong></td></tr>
+      </tbody></table>
+    </div>
+    <div class="exercise-label"><div class="badge">D</div> Completa con la forma correcta del verbo</div>
+    <div id="ex4d">
+      <div class="exercise-line"><div class="exercise-num">1</div><span class="exercise-text">Yo </span><input class="answer-input" data-answer="estudio" placeholder="..." style="width:110px;"><span class="exercise-text"> español. (estudiar)</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">2</div><span class="exercise-text">Tú </span><input class="answer-input" data-answer="hablas" placeholder="..." style="width:110px;"><span class="exercise-text"> muy bien. (hablar)</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">3</div><span class="exercise-text">Ella </span><input class="answer-input" data-answer="trabaja" placeholder="..." style="width:110px;"><span class="exercise-text"> en un hospital. (trabajar)</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">4</div><span class="exercise-text">Nosotros </span><input class="answer-input" data-answer="estudiamos" placeholder="..." style="width:140px;"><span class="exercise-text"> juntos. (estudiar)</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">5</div><span class="exercise-text">Ellos </span><input class="answer-input" data-answer="hablan" placeholder="..." style="width:110px;"><span class="exercise-text"> inglés. (hablar)</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">6</div><span class="exercise-text">Vosotros </span><input class="answer-input" data-answer="trabajáis" placeholder="..." style="width:130px;"><span class="exercise-text"> mucho. (trabajar)</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+    </div>
+    <button class="check-btn" onclick="checkFillIn('ex4d')">✅ Comprobar respuestas</button>
+    <div id="ex4d-score" class="score-display"></div>
+    <hr class="divider">
+    <div class="exercise-label"><div class="badge">E</div> Describe tu rutina diaria / Describe your daily routine</div>
+    <p style="font-size:.83rem;color:var(--muted);margin-bottom:.8rem;font-style:italic;font-weight:600;">Escribe 5-6 frases sobre tu día. Incluye horas y actividades.</p>
+    <textarea class="open-area" placeholder="Por la mañana me levanto a las... Después desayuno... A las... estudio..."></textarea>
+  </div>
+
+  <div class="self-check">
+    <h3>✅ Autoevaluación / Self-check</h3>
+    <div class="check-item"><p>Puedo describir mi rutina diaria / I can describe my daily routine</p><div class="emoji-options"><button class="emoji-btn" onclick="selectEmoji(this)">😀</button><button class="emoji-btn" onclick="selectEmoji(this)">🙂</button><button class="emoji-btn" onclick="selectEmoji(this)">😐</button></div></div>
+    <div class="check-item"><p>Puedo decir la hora / I can tell the time</p><div class="emoji-options"><button class="emoji-btn" onclick="selectEmoji(this)">😀</button><button class="emoji-btn" onclick="selectEmoji(this)">🙂</button><button class="emoji-btn" onclick="selectEmoji(this)">😐</button></div></div>
+    <div class="check-item"><p>Conozco los días de la semana / I know the days of the week</p><div class="emoji-options"><button class="emoji-btn" onclick="selectEmoji(this)">😀</button><button class="emoji-btn" onclick="selectEmoji(this)">🙂</button><button class="emoji-btn" onclick="selectEmoji(this)">😐</button></div></div>
+    <div class="check-item"><p>Puedo conjugar verbos -AR / I can conjugate -AR verbs</p><div class="emoji-options"><button class="emoji-btn" onclick="selectEmoji(this)">😀</button><button class="emoji-btn" onclick="selectEmoji(this)">🙂</button><button class="emoji-btn" onclick="selectEmoji(this)">😐</button></div></div>
+  </div>
+  <div class="congrats">
+    <h2>🎉 ¡Excelente trabajo!</h2>
+    <p>Has completado el Cuadernillo 3!</p>
+    <div class="next-badge">🏠 Cuadernillo 4 → Mi Casa</div>
+  </div>
+</div>
+<script>
+function normalizeAnswer(str){return str.trim().toLowerCase().replace(/á/g,'a').replace(/é/g,'e').replace(/í/g,'i').replace(/ó/g,'o').replace(/ú/g,'u').replace(/ü/g,'u').replace(/ñ/g,'n');}
+function checkFillIn(id){const s=document.getElementById(id);const inputs=s.querySelectorAll('.answer-input');let c=0;inputs.forEach(i=>{const u=normalizeAnswer(i.value);const a=normalizeAnswer(i.dataset.answer);const l=i.closest('.exercise-line');const fi=l.querySelector('.feedback-icon');const ht=l.querySelector('.hint-text');i.classList.remove('correct','wrong');fi.classList.remove('visible');ht.classList.remove('visible');if(u===a){i.classList.add('correct');fi.textContent='✅';fi.classList.add('visible');c++;}else if(u!==''){i.classList.add('wrong');fi.textContent='❌';fi.classList.add('visible');ht.textContent='→ '+i.dataset.answer;ht.classList.add('visible');}else{fi.textContent='❓';fi.classList.add('visible');}});if(Array.from(inputs).filter(i=>i.value.trim()!=='').length>0){const el=document.getElementById(id+'-score');const pct=Math.round((c/inputs.length)*100);el.innerHTML=(pct===100?'🎉':pct>=70?'👍':'💪')+' '+c+'/'+inputs.length+' correctas ('+pct+'%)';el.classList.add('visible');updateTotalScore();}}
+function updateTotalScore(){let c=0,p=0;['ex1a','ex2b','ex3c','ex4d'].forEach(id=>{const s=document.getElementById(id);if(s)s.querySelectorAll('.answer-input').forEach(i=>{if(i.value.trim()!==''){p++;if(i.classList.contains('correct'))c++;}});});const pct=p>0?Math.round((c/p)*100):0;document.getElementById('totalScore').textContent=pct+'%';document.querySelector('.total-score-container').style.borderColor=pct>=80?'#22C55E':pct>=60?'#F59E0B':'#F97316';}
+function selectEmoji(btn){const g=btn.closest('.emoji-options');g.querySelectorAll('.emoji-btn').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');}
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇪🇸 Cuadernillos ELE - Español para Extranjeros</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Nunito',sans-serif;background:#F8FAFF;color:#1E293B;line-height:1.6;min-height:100vh;}
+  .hero{background:linear-gradient(135deg,#6D28D9 0%,#3B82F6 50%,#0EA5E9 100%);padding:3rem 2rem 4rem;text-align:center;position:relative;overflow:hidden;}
+  .hero::before{content:'🇪🇸📚✏️🌍💬';font-size:5rem;opacity:.06;position:absolute;top:0;left:0;right:0;pointer-events:none;letter-spacing:2rem;}
+  .hero::after{content:'';position:absolute;bottom:-24px;left:0;right:0;height:48px;background:#F8FAFF;border-radius:50% 50% 0 0/48px 48px 0 0;}
+  .hero h1{font-family:'Baloo 2',cursive;font-size:clamp(2rem,6vw,3.5rem);font-weight:800;color:white;text-shadow:3px 3px 0 rgba(0,0,0,.15);margin-bottom:.5rem;}
+  .hero p{color:rgba(255,255,255,.9);font-size:1.1rem;font-weight:600;max-width:560px;margin:0 auto;}
+  .badge{display:inline-block;background:rgba(255,255,255,.2);color:white;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.3rem 1rem;border-radius:999px;margin-bottom:1rem;border:1px solid rgba(255,255,255,.3);}
+  .container{max-width:960px;margin:0 auto;padding:3rem 1.5rem 4rem;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.3rem;}
+  .card{background:white;border-radius:18px;padding:1.5rem;border:2px solid #E2E8F0;box-shadow:0 4px 16px rgba(0,0,0,.06);text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:.5rem;transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;overflow:hidden;}
+  .card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad);}
+  .card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.12);border-color:var(--color);}
+  .card-num{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--color);}
+  .card-emoji{font-size:2.2rem;line-height:1;margin:.2rem 0;}
+  .card-title{font-family:'Baloo 2',cursive;font-size:1.15rem;font-weight:800;color:#1E293B;}
+  .card-sub{font-size:.82rem;color:#64748B;font-weight:600;}
+  .card-topics{margin-top:.4rem;display:flex;flex-wrap:wrap;gap:.35rem;}
+  .topic-tag{font-size:.7rem;font-weight:700;padding:.15rem .55rem;border-radius:999px;background:var(--tag-bg);color:var(--color);}
+  .footer{text-align:center;padding:2rem;color:#94A3B8;font-size:.85rem;font-weight:600;}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="badge">🇪🇸 Nivel A1 · 12 Cuadernillos</div>
+  <h1>Cuadernillos ELE</h1>
+  <p>Español para Extranjeros — Materiales autocorregibles para el aula</p>
+</div>
+<div class="container">
+  <div class="grid">
+    <a class="card" href="cuadernillo-1/" style="--color:#6D28D9;--grad:linear-gradient(90deg,#6D28D9,#EC4899);--tag-bg:#FAF5FF;">
+      <div class="card-num">Cuadernillo 1</div>
+      <div class="card-emoji">👋</div>
+      <div class="card-title">¡Hola!</div>
+      <div class="card-sub">Greetings & First Steps</div>
+      <div class="card-topics"><span class="topic-tag">SER</span><span class="topic-tag">Saludos</span><span class="topic-tag">Nacionalidades</span><span class="topic-tag">Números 0–20</span></div>
+    </a>
+    <a class="card" href="cuadernillo-2/" style="--color:#EC4899;--grad:linear-gradient(90deg,#EC4899,#F97316);--tag-bg:#FFF1F2;">
+      <div class="card-num">Cuadernillo 2</div>
+      <div class="card-emoji">👨‍👩‍👧‍👦</div>
+      <div class="card-title">Mi Familia y Yo</div>
+      <div class="card-sub">My Family</div>
+      <div class="card-topics"><span class="topic-tag">TENER</span><span class="topic-tag">Familia</span><span class="topic-tag">Adjetivos</span><span class="topic-tag">Posesivos</span></div>
+    </a>
+    <a class="card" href="cuadernillo-3/" style="--color:#F97316;--grad:linear-gradient(90deg,#F97316,#EAB308);--tag-bg:#FFF7ED;">
+      <div class="card-num">Cuadernillo 3</div>
+      <div class="card-emoji">🌅</div>
+      <div class="card-title">Mi Día a Día</div>
+      <div class="card-sub">Daily Routines</div>
+      <div class="card-topics"><span class="topic-tag">Verbos -AR</span><span class="topic-tag">La hora</span><span class="topic-tag">Días semana</span><span class="topic-tag">Rutinas</span></div>
+    </a>
+    <a class="card" href="cuadernillo-4/" style="--color:#0369A1;--grad:linear-gradient(90deg,#0369A1,#0EA5E9);--tag-bg:#F0F9FF;">
+      <div class="card-num">Cuadernillo 4</div>
+      <div class="card-emoji">🏠</div>
+      <div class="card-title">Mi Casa</div>
+      <div class="card-sub">My Home</div>
+      <div class="card-topics"><span class="topic-tag">HAY</span><span class="topic-tag">ESTAR</span><span class="topic-tag">Habitaciones</span><span class="topic-tag">Muebles</span></div>
+    </a>
+    <a class="card" href="cuadernillo-5/" style="--color:#16A34A;--grad:linear-gradient(90deg,#16A34A,#84CC16);--tag-bg:#F0FDF4;">
+      <div class="card-num">Cuadernillo 5</div>
+      <div class="card-emoji">🍕</div>
+      <div class="card-title">La Comida</div>
+      <div class="card-sub">Food & Drinks</div>
+      <div class="card-topics"><span class="topic-tag">COMER</span><span class="topic-tag">BEBER</span><span class="topic-tag">GUSTAR</span><span class="topic-tag">Alimentos</span></div>
+    </a>
+    <a class="card" href="cuadernillo-6/" style="--color:#7C3AED;--grad:linear-gradient(90deg,#7C3AED,#A78BFA);--tag-bg:#FAF5FF;">
+      <div class="card-num">Cuadernillo 6</div>
+      <div class="card-emoji">🏫</div>
+      <div class="card-title">El Colegio</div>
+      <div class="card-sub">School & Subjects</div>
+      <div class="card-topics"><span class="topic-tag">IR</span><span class="topic-tag">Asignaturas</span><span class="topic-tag">GUSTAR</span><span class="topic-tag">Opiniones</span></div>
+    </a>
+    <a class="card" href="cuadernillo-7/" style="--color:#0891B2;--grad:linear-gradient(90deg,#0891B2,#22D3EE);--tag-bg:#ECFEFF;">
+      <div class="card-num">Cuadernillo 7</div>
+      <div class="card-emoji">🏙️</div>
+      <div class="card-title">En la Ciudad</div>
+      <div class="card-sub">In the City</div>
+      <div class="card-topics"><span class="topic-tag">Lugares</span><span class="topic-tag">Direcciones</span><span class="topic-tag">Preposiciones</span><span class="topic-tag">IR a</span></div>
+    </a>
+    <a class="card" href="cuadernillo-8/" style="--color:#0D9488;--grad:linear-gradient(90deg,#0D9488,#F59E0B);--tag-bg:#F0FDFA;">
+      <div class="card-num">Cuadernillo 8</div>
+      <div class="card-emoji">🎮</div>
+      <div class="card-title">El Tiempo Libre</div>
+      <div class="card-sub">Free Time & Hobbies</div>
+      <div class="card-topics"><span class="topic-tag">GUSTAR</span><span class="topic-tag">JUGAR</span><span class="topic-tag">HACER</span><span class="topic-tag">Frecuencia</span></div>
+    </a>
+    <a class="card" href="cuadernillo-9/" style="--color:#0EA5E9;--grad:linear-gradient(90deg,#0EA5E9,#8B5CF6);--tag-bg:#F0F9FF;">
+      <div class="card-num">Cuadernillo 9</div>
+      <div class="card-emoji">🛍️</div>
+      <div class="card-title">Las Compras</div>
+      <div class="card-sub">Shopping</div>
+      <div class="card-topics"><span class="topic-tag">QUERER</span><span class="topic-tag">PODER</span><span class="topic-tag">Precios</span><span class="topic-tag">Demostrativos</span></div>
+    </a>
+    <a class="card" href="cuadernillo-10/" style="--color:#DC2626;--grad:linear-gradient(90deg,#DC2626,#F97316);--tag-bg:#FFF7ED;">
+      <div class="card-num">Cuadernillo 10</div>
+      <div class="card-emoji">🍽️</div>
+      <div class="card-title">Los Restaurantes</div>
+      <div class="card-sub">Food & Restaurants</div>
+      <div class="card-topics"><span class="topic-tag">PEDIR</span><span class="topic-tag">Restaurante</span><span class="topic-tag">Menú</span><span class="topic-tag">Diálogos</span></div>
+    </a>
+    <a class="card" href="cuadernillo-11/" style="--color:#10B981;--grad:linear-gradient(90deg,#10B981,#3B82F6);--tag-bg:#F0FDF4;">
+      <div class="card-num">Cuadernillo 11</div>
+      <div class="card-emoji">🩺</div>
+      <div class="card-title">El Cuerpo y la Salud</div>
+      <div class="card-sub">Body & Health</div>
+      <div class="card-topics"><span class="topic-tag">DOLER</span><span class="topic-tag">TENER</span><span class="topic-tag">Síntomas</span><span class="topic-tag">DEBER</span></div>
+    </a>
+    <a class="card" href="cuadernillo-12/" style="--color:#0EA5E9;--grad:linear-gradient(90deg,#0EA5E9,#8B5CF6);--tag-bg:#F0F9FF;">
+      <div class="card-num">Cuadernillo 12</div>
+      <div class="card-emoji">🌦️</div>
+      <div class="card-title">El Tiempo y las Estaciones</div>
+      <div class="card-sub">Weather & Seasons</div>
+      <div class="card-topics"><span class="topic-tag">HACE</span><span class="topic-tag">Estaciones</span><span class="topic-tag">Temperatura</span><span class="topic-tag">Ropa</span></div>
+    </a>
+  </div>
+</div>
+<div class="footer">🇪🇸 Cuadernillos ELE · Español para Extranjeros · Nivel A1</div>
+</body>
+</html>

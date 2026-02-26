@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚽ EL TIEMPO LIBRE 🎨 - Cuadernillo 8</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #FF6B35;
+    --secondary: #4ECDC4;
+    --accent: #FFE66D;
+    --purple: #A855F7;
+    --green: #22C55E;
+    --red: #EF4444;
+    --dark: #1E1B4B;
+    --light: #FFFBF0;
+    --card: #FFFFFF;
+    --text: #2D2D2D;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --correct-bg: #DCFCE7;
+    --correct-border: #22C55E;
+    --wrong-bg: #FEE2E2;
+    --wrong-border: #EF4444;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.6;
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(255,107,53,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 90% 80%, rgba(78,205,196,0.08) 0%, transparent 50%);
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--primary) 0%, #FF9A3C 50%, var(--accent) 100%);
+    padding: 2.5rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 0; right: 0;
+    height: 40px;
+    background: var(--light);
+    border-radius: 50% 50% 0 0 / 40px 40px 0 0;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.25);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 0.8rem;
+    border: 1px solid rgba(255,255,255,0.4);
+  }
+  .header h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    font-weight: 800;
+    color: white;
+    text-shadow: 3px 3px 0px rgba(0,0,0,0.15);
+    margin-bottom: 0.3rem;
+  }
+  .header p {
+    color: rgba(255,255,255,0.9);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+
+  /* STUDENT INFO */
+  .student-info {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+  .info-field {
+    background: rgba(255,255,255,0.9);
+    border-radius: 12px;
+    padding: 0.5rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--dark);
+  }
+  .info-field span { color: var(--muted); font-weight: 600; }
+  .info-field input {
+    border: none; outline: none; background: transparent;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem; font-weight: 700;
+    color: var(--dark); width: 120px;
+  }
+
+  /* MAIN CONTAINER */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* TIPS & GOALS */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+  }
+  @media(max-width:600px) { .tips-grid { grid-template-columns: 1fr; } }
+
+  .tip-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 2px solid var(--border);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .tip-card h3 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .tip-card ul { list-style: none; }
+  .tip-card ul li {
+    padding: 0.25rem 0;
+    font-size: 0.9rem;
+    color: var(--text);
+    display: flex; align-items: flex-start; gap: 0.5rem;
+  }
+  .tip-card ul li::before { content: '•'; color: var(--primary); font-weight: 900; }
+
+  /* SECTION TITLES */
+  .section {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 2px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+  }
+
+  .section-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.3rem;
+  }
+  .section-subtitle {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+  }
+
+  /* GRAMMAR BOXES */
+  .grammar-box {
+    background: linear-gradient(135deg, #EDE9FE, #DDD6FE);
+    border: 2px solid #A855F7;
+    border-radius: 14px;
+    padding: 1.3rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .grammar-box h4 {
+    font-family: 'Baloo 2', cursive;
+    color: #6D28D9;
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+
+  /* VOCAB GRID */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+  .vocab-card {
+    background: linear-gradient(135deg, #FFF7ED, #FEF3C7);
+    border: 2px solid #FCD34D;
+    border-radius: 12px;
+    padding: 0.8rem;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .vocab-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(252,211,77,0.3); }
+  .vocab-card .emoji { font-size: 2rem; display: block; margin-bottom: 0.3rem; }
+  .vocab-card .word { font-weight: 800; font-size: 0.9rem; color: var(--dark); }
+  .vocab-card .translation { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+
+  /* TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.2rem;
+    font-size: 0.92rem;
+  }
+  th {
+    background: linear-gradient(135deg, var(--dark), #3730A3);
+    color: white;
+    padding: 0.7rem 1rem;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+  }
+  th:first-child { border-radius: 8px 0 0 0; }
+  th:last-child { border-radius: 0 8px 0 0; }
+  td {
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  tr:nth-child(even) td { background: #F9FAFB; }
+  tr:last-child td:first-child { border-radius: 0 0 0 8px; }
+  tr:last-child td:last-child { border-radius: 0 0 8px 0; }
+  tr:last-child td { border-bottom: none; }
+
+  /* EXERCISE LABELS */
+  .exercise-label {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .exercise-label .badge {
+    background: var(--primary);
+    color: white;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  /* AUTO-CORRECT INPUTS */
+  .exercise-line {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.8rem;
+    flex-wrap: wrap;
+  }
+  .exercise-num {
+    background: var(--dark);
+    color: white;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .exercise-text { font-size: 0.95rem; color: var(--text); }
+  .exercise-hint { font-size: 0.8rem; color: var(--muted); font-style: italic; }
+
+  /* ANSWER INPUT */
+  .answer-input {
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 0.35rem 0.8rem;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    outline: none;
+    width: 140px;
+    transition: border-color 0.2s, background 0.2s;
+    background: #FAFAFA;
+  }
+  .answer-input:focus { border-color: var(--secondary); background: white; }
+  .answer-input.correct {
+    border-color: var(--correct-border) !important;
+    background: var(--correct-bg) !important;
+    color: #166534;
+  }
+  .answer-input.wrong {
+    border-color: var(--wrong-border) !important;
+    background: var(--wrong-bg) !important;
+    color: #991B1B;
+  }
+
+  .feedback-icon { font-size: 1.1rem; opacity: 0; transition: opacity 0.2s; }
+  .feedback-icon.visible { opacity: 1; }
+  .hint-text {
+    font-size: 0.8rem;
+    color: #991B1B;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .hint-text.visible { opacity: 1; }
+
+  /* CHECK BUTTON */
+  .check-btn {
+    background: linear-gradient(135deg, var(--secondary), #0D9488);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 0.6rem 1.5rem;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 12px rgba(78,205,196,0.3);
+  }
+  .check-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(78,205,196,0.4); }
+  .check-btn:active { transform: translateY(0); }
+
+  /* SCORE DISPLAY */
+  .score-display {
+    display: none;
+    background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
+    border: 2px solid var(--green);
+    border-radius: 12px;
+    padding: 0.8rem 1.2rem;
+    margin-top: 0.8rem;
+    font-weight: 700;
+    color: #065F46;
+    font-size: 0.95rem;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .score-display.visible { display: flex; }
+
+  /* MATCH EXERCISE */
+  .match-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  @media(max-width:500px) { .match-container { grid-template-columns: 1fr; } }
+
+  .match-column h5 {
+    font-weight: 800;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+  }
+  .match-item {
+    padding: 0.5rem 0.8rem;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: white;
+    display: flex; align-items: center; gap: 0.5rem;
+    user-select: none;
+  }
+  .match-item:hover { border-color: var(--secondary); background: #F0FAFA; }
+  .match-item.selected { border-color: var(--primary); background: #FFF4EF; color: var(--primary); }
+  .match-item.matched-correct { border-color: var(--green); background: var(--correct-bg); color: #166534; pointer-events: none; }
+  .match-item.matched-wrong { border-color: var(--red); background: var(--wrong-bg); color: #991B1B; }
+
+  /* MULTIPLE CHOICE */
+  .mc-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin: 0.5rem 0 0.5rem 2rem;
+  }
+  @media(max-width:500px) { .mc-options { grid-template-columns: 1fr; } }
+
+  .mc-option {
+    padding: 0.45rem 0.9rem;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: all 0.15s;
+    background: white;
+    text-align: left;
+  }
+  .mc-option:hover { border-color: var(--secondary); background: #F0FAFA; }
+  .mc-option.correct { border-color: var(--green); background: var(--correct-bg); color: #166534; pointer-events: none; }
+  .mc-option.wrong { border-color: var(--red); background: var(--wrong-bg); color: #991B1B; pointer-events: none; }
+  .mc-option.reveal-correct { border-color: var(--green); background: var(--correct-bg); color: #166534; }
+
+  /* OPEN TEXT AREA */
+  .open-area {
+    width: 100%;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    min-height: 90px;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+    line-height: 1.6;
+  }
+  .open-area:focus { border-color: var(--secondary); }
+
+  /* DIALOGUE BOX */
+  .dialogue {
+    background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+    border: 2px solid #3B82F6;
+    border-radius: 14px;
+    padding: 1.3rem 1.5rem;
+    margin: 1rem 0;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.9;
+  }
+  .dialogue strong { color: #1D4ED8; font-style: normal; }
+
+  /* SELF-CHECK */
+  .self-check {
+    background: linear-gradient(135deg, #F0FDF4, #DCFCE7);
+    border: 2px solid var(--green);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .self-check h3 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #065F46;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .check-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(34,197,94,0.2);
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-item p { font-size: 0.9rem; font-weight: 600; color: #065F46; }
+  .emoji-options { display: flex; gap: 0.5rem; }
+  .emoji-btn {
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 0.2rem 0.4rem;
+    border-radius: 8px;
+    transition: transform 0.15s, background 0.15s;
+    border: 2px solid transparent;
+    background: none;
+    line-height: 1;
+  }
+  .emoji-btn:hover { transform: scale(1.2); }
+  .emoji-btn.selected { background: rgba(34,197,94,0.15); border-color: var(--green); transform: scale(1.15); }
+
+  /* CONGRATS */
+  .congrats {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .congrats h2 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.15);
+  }
+  .congrats p { font-size: 1.1rem; opacity: 0.9; font-weight: 600; }
+  .next-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.25);
+    border: 2px solid rgba(255,255,255,0.5);
+    color: white;
+    padding: 0.6rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin-top: 1rem;
+  }
+
+  /* TOTAL SCORE */
+  .total-score-container {
+    position: fixed;
+    top: 1rem; right: 1rem;
+    background: white;
+    border: 3px solid var(--primary);
+    border-radius: 16px;
+    padding: 0.7rem 1.2rem;
+    box-shadow: 0 6px 24px rgba(255,107,53,0.2);
+    z-index: 100;
+    text-align: center;
+    min-width: 100px;
+  }
+  .total-score-container .score-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .total-score-container .score-number { font-family: 'Baloo 2', cursive; font-size: 1.8rem; font-weight: 800; color: var(--primary); line-height: 1; }
+  @media(max-width:600px) {
+    .total-score-container { top: auto; bottom: 1rem; right: 1rem; }
+  }
+
+  /* AUTOCORRECT NOTE */
+  .autocorrect-banner {
+    background: linear-gradient(135deg, #EDE9FE, #DDD6FE);
+    border: 2px solid #A855F7;
+    border-radius: 14px;
+    padding: 1rem 1.4rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #4C1D95;
+  }
+  .autocorrect-banner .icon { font-size: 1.8rem; flex-shrink: 0; }
+
+  /* RESPONSIVE */
+  @media(max-width:600px) {
+    .section { padding: 1.3rem; }
+    .container { padding: 1.2rem 1rem 4rem; }
+  }
+
+  /* ANIMATION */
+  @keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    80% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .pop { animation: popIn 0.3s ease forwards; }
+  .stagger-in > * { opacity: 0; animation: popIn 0.4s ease forwards; }
+  .stagger-in > *:nth-child(1) { animation-delay: 0.1s; }
+  .stagger-in > *:nth-child(2) { animation-delay: 0.2s; }
+  .stagger-in > *:nth-child(3) { animation-delay: 0.3s; }
+  .stagger-in > *:nth-child(4) { animation-delay: 0.4s; }
+  .stagger-in > *:nth-child(5) { animation-delay: 0.5s; }
+  .stagger-in > *:nth-child(6) { animation-delay: 0.6s; }
+</style>
+</head>
+<body>
+
+<!-- TOTAL SCORE TRACKER -->
+<div class="total-score-container">
+  <div class="score-label">Puntuación</div>
+  <div class="score-number" id="totalScore">0%</div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-badge">Cuadernillo 8 · Nivel A1</div>
+  <h1>⚽ EL TIEMPO LIBRE 🎨</h1>
+  <p>Español para Extranjeros - Free Time &amp; Hobbies</p>
+  <div class="student-info">
+    <div class="info-field">
+      <span>Nombre:</span>
+      <input type="text" placeholder="Tu nombre aquí">
+    </div>
+    <div class="info-field">
+      <span>País:</span>
+      <input type="text" placeholder="Tu país">
+    </div>
+    <div class="info-field">
+      <span>Fecha:</span>
+      <input type="text" placeholder="dd/mm/aaaa">
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- AUTOCORRECT BANNER -->
+  <div class="autocorrect-banner">
+    <span class="icon">🤖</span>
+    <div>
+      <strong>¡Cuadernillo autocorregible! / Auto-corrected workbook!</strong><br>
+      Escribe tu respuesta y pulsa <em>Comprobar</em> para ver si es correcta. Las respuestas correctas se marcan en verde ✅ y las incorrectas en rojo ❌ con la respuesta correcta.
+    </div>
+  </div>
+
+  <!-- TIPS & GOALS -->
+  <div class="tips-grid stagger-in">
+    <div class="tip-card">
+      <h3>💡 Cómo usar este cuadernillo</h3>
+      <ul>
+        <li>Repasa el Cuadernillo 7 si es necesario</li>
+        <li>Usa los bancos de palabras para ayudarte</li>
+        <li>Pulsa "Comprobar" para autocorregirte</li>
+        <li>Practica las actividades con tu compañero</li>
+        <li>Pregunta al profesor si necesitas ayuda</li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h3>🎯 Objetivos de aprendizaje</h3>
+      <ul>
+        <li>Hablar de hobbies y tiempo libre</li>
+        <li>Usar los verbos GUSTAR y PREFERIR</li>
+        <li>Expresar frecuencia (siempre, nunca...)</li>
+        <li>Usar el verbo JUGAR y HACER</li>
+        <li>Hablar de deportes y actividades</li>
+        <li>Describir tu rutina de fin de semana</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ======================= SECTION 1 ======================= -->
+  <div class="section">
+    <div class="section-title">⚽ 8.1 Actividades de tiempo libre</div>
+    <div class="section-subtitle">Free time activities / Actividades de ocio</div>
+
+    <p style="font-size:0.9rem;color:var(--muted);margin-bottom:1rem;font-weight:600;">Learn the vocabulary / Aprende el vocabulario:</p>
+
+    <div class="vocab-grid stagger-in">
+      <div class="vocab-card"><span class="emoji">⚽</span><div class="word">jugar al fútbol</div><div class="translation">play football</div></div>
+      <div class="vocab-card"><span class="emoji">🎾</span><div class="word">jugar al tenis</div><div class="translation">play tennis</div></div>
+      <div class="vocab-card"><span class="emoji">🏊</span><div class="word">nadar</div><div class="translation">swim</div></div>
+      <div class="vocab-card"><span class="emoji">📚</span><div class="word">leer</div><div class="translation">read</div></div>
+      <div class="vocab-card"><span class="emoji">🎵</span><div class="word">escuchar música</div><div class="translation">listen to music</div></div>
+      <div class="vocab-card"><span class="emoji">🎬</span><div class="word">ver películas</div><div class="translation">watch movies</div></div>
+      <div class="vocab-card"><span class="emoji">🍳</span><div class="word">cocinar</div><div class="translation">cook</div></div>
+      <div class="vocab-card"><span class="emoji">🚶</span><div class="word">caminar / pasear</div><div class="translation">walk / stroll</div></div>
+      <div class="vocab-card"><span class="emoji">🎸</span><div class="word">tocar la guitarra</div><div class="translation">play guitar</div></div>
+      <div class="vocab-card"><span class="emoji">✈️</span><div class="word">viajar</div><div class="translation">travel</div></div>
+      <div class="vocab-card"><span class="emoji">📸</span><div class="word">hacer fotos</div><div class="translation">take photos</div></div>
+      <div class="vocab-card"><span class="emoji">🎮</span><div class="word">jugar videojuegos</div><div class="translation">play video games</div></div>
+    </div>
+
+    <hr style="border:none;border-top:2px solid var(--border);margin:1.5rem 0;">
+
+    <!-- EXERCISE A: MATCH -->
+    <div class="exercise-label">
+      <div class="badge">A</div>
+      Relaciona la actividad con su descripción / Match the activity to its description
+    </div>
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;font-weight:600;">Haz clic en una actividad y luego en su descripción / Click an activity then its description</p>
+
+    <div class="match-container">
+      <div class="match-column">
+        <h5>Actividad</h5>
+        <div class="match-item" data-group="match1" data-id="nadar" onclick="handleMatch(this)">🏊 nadar</div>
+        <div class="match-item" data-group="match1" data-id="leer" onclick="handleMatch(this)">📚 leer</div>
+        <div class="match-item" data-group="match1" data-id="cocinar" onclick="handleMatch(this)">🍳 cocinar</div>
+        <div class="match-item" data-group="match1" data-id="viajar" onclick="handleMatch(this)">✈️ viajar</div>
+      </div>
+      <div class="match-column">
+        <h5>Descripción (English)</h5>
+        <div class="match-item" data-group="match1" data-pair="cocinar" onclick="handleMatch(this)">to prepare food</div>
+        <div class="match-item" data-group="match1" data-pair="nadar" onclick="handleMatch(this)">to move in water</div>
+        <div class="match-item" data-group="match1" data-pair="viajar" onclick="handleMatch(this)">to go to other places</div>
+        <div class="match-item" data-group="match1" data-pair="leer" onclick="handleMatch(this)">to read books/texts</div>
+      </div>
+    </div>
+    <div id="match1-score" class="score-display"></div>
+
+    <hr style="border:none;border-top:2px solid var(--border);margin:1.5rem 0;">
+
+    <!-- EXERCISE B: FILL IN VOCABULARY -->
+    <div class="exercise-label">
+      <div class="badge">B</div>
+      Completa con la actividad correcta / Complete with the correct activity
+    </div>
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;font-style:italic;font-weight:600;">Banco de palabras: nadar · leer · escuchar música · ver películas · cocinar</p>
+
+    <div id="ex1b">
+      <div class="exercise-line">
+        <div class="exercise-num">1</div>
+        <span class="exercise-text">Los domingos me gusta </span>
+        <input class="answer-input" data-answer="ver películas" placeholder="..." style="width:160px;">
+        <span class="exercise-text"> en casa. 🎬</span>
+        <span class="feedback-icon">❓</span>
+        <span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">2</div>
+        <span class="exercise-text">Cuando hace calor, me gusta </span>
+        <input class="answer-input" data-answer="nadar" placeholder="..." style="width:120px;">
+        <span class="exercise-text"> en la piscina. 🏊</span>
+        <span class="feedback-icon">❓</span>
+        <span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">3</div>
+        <span class="exercise-text">Mi padre siempre </span>
+        <input class="answer-input" data-answer="escucha música" placeholder="..." style="width:160px;">
+        <span class="exercise-text"> mientras trabaja. 🎵</span>
+        <span class="feedback-icon">❓</span>
+        <span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">4</div>
+        <span class="exercise-text">A mi hermana le encanta </span>
+        <input class="answer-input" data-answer="cocinar" placeholder="..." style="width:120px;">
+        <span class="exercise-text"> platos nuevos. 🍳</span>
+        <span class="feedback-icon">❓</span>
+        <span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">5</div>
+        <span class="exercise-text">Por las tardes, me gusta </span>
+        <input class="answer-input" data-answer="leer" placeholder="..." style="width:100px;">
+        <span class="exercise-text"> libros interesantes. 📚</span>
+        <span class="feedback-icon">❓</span>
+        <span class="hint-text"></span>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkFillIn('ex1b')">✅ Comprobar respuestas</button>
+    <div id="ex1b-score" class="score-display"></div>
+  </div>
+
+  <!-- ======================= SECTION 2 ======================= -->
+  <div class="section">
+    <div class="section-title">❤️ 8.2 Verbo GUSTAR (To like)</div>
+    <div class="section-subtitle">Expressing likes and dislikes / Expresar gustos y preferencias</div>
+
+    <div class="grammar-box">
+      <h4>📝 GRAMMAR: Verbo GUSTAR</h4>
+      <p style="font-size:0.88rem;margin-bottom:0.8rem;color:#4C1D95;">GUSTAR works differently from English! The thing you like is the subject / ¡GUSTAR funciona diferente al inglés!</p>
+      <table>
+        <thead><tr><th>Pronombre indirecto</th><th>Forma de GUSTAR</th><th>Ejemplo</th><th>English</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Me</strong> (yo)</td><td>gusta / gustan</td><td>Me <strong>gusta</strong> el fútbol</td><td>I like football</td></tr>
+          <tr><td><strong>Te</strong> (tú)</td><td>gusta / gustan</td><td>Te <strong>gustan</strong> los libros</td><td>You like books</td></tr>
+          <tr><td><strong>Le</strong> (él/ella/Ud.)</td><td>gusta / gustan</td><td>Le <strong>gusta</strong> nadar</td><td>He/she likes swimming</td></tr>
+          <tr><td><strong>Nos</strong> (nosotros)</td><td>gusta / gustan</td><td>Nos <strong>gusta</strong> la música</td><td>We like music</td></tr>
+          <tr><td><strong>Os</strong> (vosotros)</td><td>gusta / gustan</td><td>Os <strong>gustan</strong> los deportes</td><td>You (pl.) like sports</td></tr>
+          <tr><td><strong>Les</strong> (ellos/Uds.)</td><td>gusta / gustan</td><td>Les <strong>gusta</strong> viajar</td><td>They like travelling</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.85rem;color:#6D28D9;font-weight:700;">💡 Use <strong>GUSTA</strong> with singular nouns or infinitives · Use <strong>GUSTAN</strong> with plural nouns</p>
+    </div>
+
+    <!-- EXERCISE C: MC GUSTAR -->
+    <div class="exercise-label">
+      <div class="badge">C</div>
+      Elige la forma correcta / Choose the correct form (gusta / gustan)
+    </div>
+    <div id="ex2c">
+      <!-- Q1 -->
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem;">
+          <div class="exercise-num">1</div>
+          <span class="exercise-text">Me ________ el cine. 🎬</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex2c')">gusta</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex2c')">gustan</button>
+        </div>
+      </div>
+      <!-- Q2 -->
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem;">
+          <div class="exercise-num">2</div>
+          <span class="exercise-text">Te ________ los videojuegos. 🎮</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex2c')">gusta</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex2c')">gustan</button>
+        </div>
+      </div>
+      <!-- Q3 -->
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem;">
+          <div class="exercise-num">3</div>
+          <span class="exercise-text">Le ________ nadar y correr. 🏊</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex2c')">gusta</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex2c')">gustan</button>
+        </div>
+      </div>
+      <!-- Q4 -->
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem;">
+          <div class="exercise-num">4</div>
+          <span class="exercise-text">Nos ________ las películas de acción. 💥</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex2c')">gusta</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex2c')">gustan</button>
+        </div>
+      </div>
+      <!-- Q5 -->
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem;">
+          <div class="exercise-num">5</div>
+          <span class="exercise-text">Les ________ la música española. 🎸</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex2c')">gusta</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex2c')">gustan</button>
+        </div>
+      </div>
+    </div>
+    <div id="ex2c-score" class="score-display"></div>
+
+    <hr style="border:none;border-top:2px solid var(--border);margin:1.5rem 0;">
+
+    <!-- EXERCISE D: FILL IN GUSTAR -->
+    <div class="exercise-label">
+      <div class="badge">D</div>
+      Completa con la forma correcta de GUSTAR / Complete with the correct form of GUSTAR
+    </div>
+    <div id="ex2d">
+      <div class="exercise-line">
+        <div class="exercise-num">1</div>
+        <span class="exercise-text">A Marta le </span>
+        <input class="answer-input" data-answer="gusta" placeholder="..." style="width:100px;">
+        <span class="exercise-text"> cocinar. 🍳</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">2</div>
+        <span class="exercise-text">A nosotros nos </span>
+        <input class="answer-input" data-answer="gustan" placeholder="..." style="width:100px;">
+        <span class="exercise-text"> los deportes. ⚽</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">3</div>
+        <span class="exercise-text">¿A ti te </span>
+        <input class="answer-input" data-answer="gusta" placeholder="..." style="width:100px;">
+        <span class="exercise-text"> leer? 📚</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">4</div>
+        <span class="exercise-text">A ellos les </span>
+        <input class="answer-input" data-answer="gustan" placeholder="..." style="width:100px;">
+        <span class="exercise-text"> las películas de terror. 👻</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">5</div>
+        <span class="exercise-text">A mí me </span>
+        <input class="answer-input" data-answer="gusta" placeholder="..." style="width:100px;">
+        <span class="exercise-text"> mucho viajar. ✈️</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkFillIn('ex2d')">✅ Comprobar respuestas</button>
+    <div id="ex2d-score" class="score-display"></div>
+  </div>
+
+  <!-- ======================= SECTION 3 ======================= -->
+  <div class="section">
+    <div class="section-title">🔁 8.3 Expresiones de frecuencia</div>
+    <div class="section-subtitle">Frequency expressions / ¿Con qué frecuencia?</div>
+
+    <div class="grammar-box">
+      <h4>📝 Frequency adverbs / Adverbios de frecuencia</h4>
+      <table>
+        <thead><tr><th>Español</th><th>English</th><th>% frecuencia</th></tr></thead>
+        <tbody>
+          <tr><td><strong>siempre</strong></td><td>always</td><td>100%</td></tr>
+          <tr><td><strong>normalmente / generalmente</strong></td><td>usually / normally</td><td>80%</td></tr>
+          <tr><td><strong>a menudo / muchas veces</strong></td><td>often / many times</td><td>60%</td></tr>
+          <tr><td><strong>a veces</strong></td><td>sometimes</td><td>40%</td></tr>
+          <tr><td><strong>pocas veces / raramente</strong></td><td>rarely / seldom</td><td>20%</td></tr>
+          <tr><td><strong>nunca</strong></td><td>never</td><td>0%</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.85rem;color:#6D28D9;font-weight:700;margin-top:0.5rem;">📍 Position: usually before the verb or at the beginning/end of the sentence</p>
+    </div>
+
+    <!-- EXERCISE E: MC FREQUENCY -->
+    <div class="exercise-label">
+      <div class="badge">E</div>
+      Elige la expresión de frecuencia correcta / Choose the correct frequency expression
+    </div>
+    <div id="ex3e">
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem;">
+          <div class="exercise-num">1</div>
+          <span class="exercise-text">Elena práctica yoga todos los días. (100%) → Elena <strong>________</strong> practica yoga.</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex3e')">siempre</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex3e')">nunca</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex3e')">a veces</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex3e')">raramente</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem;">
+          <div class="exercise-num">2</div>
+          <span class="exercise-text">Carlos no va nunca al gimnasio. (0%) → Carlos <strong>________</strong> va al gimnasio.</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex3e')">siempre</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex3e')">nunca</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex3e')">a menudo</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex3e')">normalmente</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem;">
+          <div class="exercise-num">3</div>
+          <span class="exercise-text">Veo películas los viernes y los sábados. (40%) → <strong>________</strong> veo películas.</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex3e')">siempre</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex3e')">nunca</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex3e')">a veces</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex3e')">normalmente</button>
+        </div>
+      </div>
+    </div>
+    <div id="ex3e-score" class="score-display"></div>
+
+    <hr style="border:none;border-top:2px solid var(--border);margin:1.5rem 0;">
+
+    <!-- EXERCISE F: FILL IN FREQUENCY -->
+    <div class="exercise-label">
+      <div class="badge">F</div>
+      Completa con una expresión de frecuencia lógica / Complete with a logical frequency expression
+    </div>
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;font-style:italic;font-weight:600;">Banco de palabras: siempre · nunca · a veces · normalmente · a menudo</p>
+
+    <div id="ex3f">
+      <div class="exercise-line">
+        <div class="exercise-num">1</div>
+        <span class="exercise-text">Como desayuno todos los días. → </span>
+        <input class="answer-input" data-answer="siempre" placeholder="..." style="width:130px;">
+        <span class="exercise-text"> desayuno.</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">2</div>
+        <span class="exercise-text">No bebo alcohol en mi vida. → </span>
+        <input class="answer-input" data-answer="nunca" placeholder="..." style="width:110px;">
+        <span class="exercise-text"> bebo alcohol.</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">3</div>
+        <span class="exercise-text">Juego al tenis los fines de semana. → </span>
+        <input class="answer-input" data-answer="a menudo" placeholder="..." style="width:130px;">
+        <span class="exercise-text"> juego al tenis.</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">4</div>
+        <span class="exercise-text">De lunes a viernes como en casa. → </span>
+        <input class="answer-input" data-answer="normalmente" placeholder="..." style="width:140px;">
+        <span class="exercise-text"> como en casa.</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">5</div>
+        <span class="exercise-text">Voy al cine dos o tres veces al mes. → </span>
+        <input class="answer-input" data-answer="a veces" placeholder="..." style="width:110px;">
+        <span class="exercise-text"> voy al cine.</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkFillIn('ex3f')">✅ Comprobar respuestas</button>
+    <div id="ex3f-score" class="score-display"></div>
+  </div>
+
+  <!-- ======================= SECTION 4 ======================= -->
+  <div class="section">
+    <div class="section-title">🎯 8.4 Verbos JUGAR y HACER</div>
+    <div class="section-subtitle">Sports and activities verbs / Verbos para deportes y actividades</div>
+
+    <div class="grammar-box">
+      <h4>📝 JUGAR (to play) - stem-changing o→ue &amp; HACER (to do/make)</h4>
+      <table>
+        <thead><tr><th>Pronombre</th><th>JUGAR</th><th>HACER</th></tr></thead>
+        <tbody>
+          <tr><td>Yo</td><td><strong>juego</strong></td><td><strong>hago</strong></td></tr>
+          <tr><td>Tú</td><td><strong>juegas</strong></td><td><strong>haces</strong></td></tr>
+          <tr><td>Él/Ella/Ud.</td><td><strong>juega</strong></td><td><strong>hace</strong></td></tr>
+          <tr><td>Nosotros/as</td><td><strong>jugamos</strong></td><td><strong>hacemos</strong></td></tr>
+          <tr><td>Vosotros/as</td><td><strong>jugáis</strong></td><td><strong>hacéis</strong></td></tr>
+          <tr><td>Ellos/Uds.</td><td><strong>juegan</strong></td><td><strong>hacen</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.85rem;color:#6D28D9;font-weight:700;margin-top:0.6rem;">⚽ JUGAR + <strong>a</strong> + sport: jugar <strong>al</strong> fútbol, jugar <strong>al</strong> tenis<br>🏃 HACER + activity: hacer deporte, hacer yoga, hacer fotos</p>
+    </div>
+
+    <!-- EXERCISE G: FILL IN JUGAR/HACER -->
+    <div class="exercise-label">
+      <div class="badge">G</div>
+      Completa con JUGAR o HACER (forma correcta) / Complete with JUGAR or HACER
+    </div>
+    <div id="ex4g">
+      <div class="exercise-line">
+        <div class="exercise-num">1</div>
+        <span class="exercise-text">Yo </span>
+        <input class="answer-input" data-answer="juego" placeholder="..." style="width:100px;">
+        <span class="exercise-text"> al fútbol los sábados. ⚽</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">2</div>
+        <span class="exercise-text">Ella </span>
+        <input class="answer-input" data-answer="hace" placeholder="..." style="width:100px;">
+        <span class="exercise-text"> yoga por las mañanas. 🧘</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">3</div>
+        <span class="exercise-text">Nosotros </span>
+        <input class="answer-input" data-answer="jugamos" placeholder="..." style="width:110px;">
+        <span class="exercise-text"> al tenis los domingos. 🎾</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">4</div>
+        <span class="exercise-text">¿Tú </span>
+        <input class="answer-input" data-answer="haces" placeholder="..." style="width:100px;">
+        <span class="exercise-text"> deporte frecuentemente? 🏃</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">5</div>
+        <span class="exercise-text">Ellos </span>
+        <input class="answer-input" data-answer="juegan" placeholder="..." style="width:100px;">
+        <span class="exercise-text"> al baloncesto cada tarde. 🏀</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">6</div>
+        <span class="exercise-text">Mi hermano </span>
+        <input class="answer-input" data-answer="hace" placeholder="..." style="width:100px;">
+        <span class="exercise-text"> fotos con su cámara nueva. 📸</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkFillIn('ex4g')">✅ Comprobar respuestas</button>
+    <div id="ex4g-score" class="score-display"></div>
+  </div>
+
+  <!-- ======================= SECTION 5 ======================= -->
+  <div class="section">
+    <div class="section-title">📖 8.5 Lectura y comprensión</div>
+    <div class="section-subtitle">Reading comprehension / Lee y responde</div>
+
+    <div class="dialogue">
+      <strong>Mi fin de semana</strong><br><br>
+      Me llamo <strong>Sofía</strong> y soy de México. Tengo 16 años y me encanta el tiempo libre.<br><br>
+      Los sábados por la mañana siempre juego al fútbol con mis amigos en el parque. Luego, normalmente voy a casa, como con mi familia y descanso un poco. Por las tardes, a veces voy al cine o escucho música en mi habitación.<br><br>
+      Los domingos son especiales para mí. Por la mañana, hago yoga con mi madre durante una hora. Me gusta mucho porque es muy relajante. Por las tardes, a menudo leo libros de aventuras o veo documentales interesantes. Nunca veo la televisión por la mañana porque prefiero estar activa.<br><br>
+      Mi actividad favorita es viajar, pero no puedo viajar siempre. Solo viajo en vacaciones. ¡Me gustan mucho las ciudades nuevas!
+    </div>
+
+    <!-- EXERCISE H: COMPREHENSION MC -->
+    <div class="exercise-label">
+      <div class="badge">H</div>
+      Preguntas de comprensión / Comprehension questions
+    </div>
+    <div id="ex5h">
+      <!-- Q1 -->
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem;">
+          <div class="exercise-num">1</div>
+          <span class="exercise-text">¿Cuándo juega Sofía al fútbol?</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">Los domingos</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex5h')">Los sábados por la mañana</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">Todos los días</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">Solo en vacaciones</button>
+        </div>
+      </div>
+      <!-- Q2 -->
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem;">
+          <div class="exercise-num">2</div>
+          <span class="exercise-text">¿Qué hace Sofía los domingos por la mañana?</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">Va al cine</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">Juega al tenis</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex5h')">Hace yoga con su madre</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">Lee libros</button>
+        </div>
+      </div>
+      <!-- Q3 -->
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem;">
+          <div class="exercise-num">3</div>
+          <span class="exercise-text">¿Cuál es la actividad favorita de Sofía?</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">El fútbol</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">Ver la televisión</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex5h')">Viajar</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">Leer</button>
+        </div>
+      </div>
+      <!-- Q4 -->
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem;">
+          <div class="exercise-num">4</div>
+          <span class="exercise-text">¿Por qué no ve Sofía la televisión por la mañana?</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">Porque no tiene televisión</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex5h')">Porque prefiere estar activa</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">Porque está en la escuela</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex5h')">Porque le aburre</button>
+        </div>
+      </div>
+    </div>
+    <div id="ex5h-score" class="score-display"></div>
+  </div>
+
+  <!-- ======================= SECTION 6 ======================= -->
+  <div class="section">
+    <div class="section-title">🗣️ 8.6 Práctica final</div>
+    <div class="section-subtitle">Final practice / Producción escrita y oral</div>
+
+    <!-- EXERCISE I: TRANSLATE -->
+    <div class="exercise-label">
+      <div class="badge">I</div>
+      Traduce al español / Translate to Spanish
+    </div>
+    <div id="ex6i">
+      <div class="exercise-line">
+        <div class="exercise-num">1</div>
+        <span class="exercise-text">I like swimming. → Me </span>
+        <input class="answer-input" data-answer="gusta nadar" placeholder="..." style="width:160px;">
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">2</div>
+        <span class="exercise-text">She always plays tennis. → Ella siempre </span>
+        <input class="answer-input" data-answer="juega al tenis" placeholder="..." style="width:180px;">
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">3</div>
+        <span class="exercise-text">We sometimes watch films. → </span>
+        <input class="answer-input" data-answer="a veces vemos películas" placeholder="..." style="width:240px;">
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">4</div>
+        <span class="exercise-text">Do you like music? → ¿Te </span>
+        <input class="answer-input" data-answer="gusta la música" placeholder="..." style="width:180px;">
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">5</div>
+        <span class="exercise-text">They never cook. → Ellos </span>
+        <input class="answer-input" data-answer="nunca cocinan" placeholder="..." style="width:170px;">
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkFillIn('ex6i')">✅ Comprobar respuestas</button>
+    <div id="ex6i-score" class="score-display"></div>
+
+    <hr style="border:none;border-top:2px solid var(--border);margin:1.5rem 0;">
+
+    <!-- EXERCISE J: OPEN WRITING -->
+    <div class="exercise-label">
+      <div class="badge">J</div>
+      Escribe sobre tu tiempo libre / Write about your free time (40-60 words)
+    </div>
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.8rem;font-weight:600;font-style:italic;">Include: what you like, how often you do it, who you do it with / Incluye: qué te gusta, con qué frecuencia, con quién</p>
+    <textarea class="open-area" placeholder="Escribe aquí tu respuesta... / Write your answer here...
+Ejemplo: Me gusta mucho escuchar música. Siempre escucho música cuando estoy en casa..."></textarea>
+
+    <hr style="border:none;border-top:2px solid var(--border);margin:1.5rem 0;">
+
+    <!-- EXERCISE K: DIALOGUE WRITING -->
+    <div class="exercise-label">
+      <div class="badge">K</div>
+      Escribe un diálogo / Write a dialogue
+    </div>
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.8rem;font-weight:600;font-style:italic;">You and a friend are talking about your weekend hobbies. Write 5-6 exchanges.<br>Tú y un amigo habláis de vuestros hobbies del fin de semana.</p>
+    <textarea class="open-area" placeholder="Escribe tu diálogo aquí...
+A: ¿Qué haces normalmente los fines de semana?
+B: ...
+A: ..."></textarea>
+  </div>
+
+  <!-- SELF-CHECK -->
+  <div class="self-check">
+    <h3>✅ Autoevaluación / Self-check</h3>
+    <p style="font-size:0.85rem;color:#065F46;margin-bottom:1rem;font-weight:600;">Haz clic en el emoji que representa tu nivel / Click the emoji that represents your level:</p>
+
+    <div class="check-item">
+      <p>Puedo nombrar actividades de tiempo libre / I can name free time activities</p>
+      <div class="emoji-options">
+        <button class="emoji-btn" onclick="selectEmoji(this)">😀</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">🙂</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">😐</button>
+      </div>
+    </div>
+    <div class="check-item">
+      <p>Puedo usar el verbo GUSTAR / I can use the verb GUSTAR</p>
+      <div class="emoji-options">
+        <button class="emoji-btn" onclick="selectEmoji(this)">😀</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">🙂</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">😐</button>
+      </div>
+    </div>
+    <div class="check-item">
+      <p>Puedo expresar frecuencia / I can express frequency</p>
+      <div class="emoji-options">
+        <button class="emoji-btn" onclick="selectEmoji(this)">😀</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">🙂</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">😐</button>
+      </div>
+    </div>
+    <div class="check-item">
+      <p>Puedo conjugar JUGAR y HACER / I can conjugate JUGAR and HACER</p>
+      <div class="emoji-options">
+        <button class="emoji-btn" onclick="selectEmoji(this)">😀</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">🙂</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">😐</button>
+      </div>
+    </div>
+    <div class="check-item">
+      <p>Puedo hablar de mi fin de semana / I can talk about my weekend</p>
+      <div class="emoji-options">
+        <button class="emoji-btn" onclick="selectEmoji(this)">😀</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">🙂</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">😐</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONGRATS -->
+  <div class="congrats">
+    <h2>🎉 ¡Excelente trabajo! / Excellent work!</h2>
+    <p>Has completado el Cuadernillo 8 / You have completed Cuadernillo 8!</p>
+    <div class="next-badge">🛒 Cuadernillo 9 → Las compras / Shopping</div>
+  </div>
+
+</div><!-- end container -->
+
+<script>
+// ===================== MATCH EXERCISE =====================
+let matchState = {};
+
+function handleMatch(item) {
+  const group = item.dataset.group;
+  const id = item.dataset.id;
+  const pair = item.dataset.pair;
+
+  if (item.classList.contains('matched-correct')) return;
+
+  if (!matchState[group]) matchState[group] = { selected: null, score: 0, total: 4 };
+  const state = matchState[group];
+
+  const isLeft = id !== undefined && pair === undefined;
+  const isRight = pair !== undefined && id === undefined;
+
+  if (isLeft) {
+    if (state.selected && state.selected.side === 'left') {
+      state.selected.el.classList.remove('selected');
+    }
+    item.classList.add('selected');
+    state.selected = { el: item, id: id, side: 'left' };
+    if (state.rightSelected) {
+      tryMatch(group);
+    }
+  } else {
+    if (state.rightSelected) {
+      state.rightSelected.el.classList.remove('selected');
+    }
+    item.classList.add('selected');
+    state.rightSelected = { el: item, pair: pair, side: 'right' };
+    if (state.selected && state.selected.side === 'left') {
+      tryMatch(group);
+    }
+  }
+}
+
+function tryMatch(group) {
+  const state = matchState[group];
+  const left = state.selected;
+  const right = state.rightSelected;
+  if (!left || !right) return;
+
+  if (left.id === right.pair) {
+    left.el.classList.remove('selected');
+    right.el.classList.remove('selected');
+    left.el.classList.add('matched-correct');
+    right.el.classList.add('matched-correct');
+    left.el.innerHTML += ' ✅';
+    right.el.innerHTML += ' ✅';
+    state.score++;
+    updateTotalScore();
+  } else {
+    left.el.classList.remove('selected');
+    right.el.classList.remove('selected');
+    left.el.classList.add('matched-wrong');
+    right.el.classList.add('matched-wrong');
+    setTimeout(() => {
+      left.el.classList.remove('matched-wrong');
+      right.el.classList.remove('matched-wrong');
+    }, 800);
+  }
+
+  state.selected = null;
+  state.rightSelected = null;
+
+  const scoreEl = document.getElementById(group + '-score');
+  if (scoreEl && state.score === state.total) {
+    scoreEl.innerHTML = '🎉 ¡Perfecto! ' + state.score + '/' + state.total;
+    scoreEl.classList.add('visible');
+  }
+}
+
+// ===================== FILL-IN EXERCISES =====================
+function normalizeAnswer(str) {
+  return str.trim().toLowerCase()
+    .replace(/á/g,'a').replace(/é/g,'e').replace(/í/g,'i').replace(/ó/g,'o').replace(/ú/g,'u')
+    .replace(/ü/g,'u').replace(/ñ/g,'n');
+}
+
+function checkFillIn(sectionId) {
+  const section = document.getElementById(sectionId);
+  const inputs = section.querySelectorAll('.answer-input');
+  let correct = 0;
+  inputs.forEach(input => {
+    const userAnswer = normalizeAnswer(input.value);
+    const correctAnswer = normalizeAnswer(input.dataset.answer);
+    const line = input.closest('.exercise-line');
+    const feedbackIcon = line.querySelector('.feedback-icon');
+    const hintText = line.querySelector('.hint-text');
+
+    input.classList.remove('correct','wrong');
+    feedbackIcon.classList.remove('visible');
+    hintText.classList.remove('visible');
+
+    if (userAnswer === correctAnswer) {
+      input.classList.add('correct');
+      feedbackIcon.textContent = '✅';
+      feedbackIcon.classList.add('visible');
+      correct++;
+    } else if (userAnswer !== '') {
+      input.classList.add('wrong');
+      feedbackIcon.textContent = '❌';
+      feedbackIcon.classList.add('visible');
+      hintText.textContent = '→ ' + input.dataset.answer;
+      hintText.classList.add('visible');
+    } else {
+      feedbackIcon.textContent = '❓';
+      feedbackIcon.classList.add('visible');
+    }
+  });
+
+  const filledCount = Array.from(inputs).filter(i => i.value.trim() !== '').length;
+  if (filledCount > 0) {
+    const scoreEl = document.getElementById(sectionId + '-score');
+    const pct = Math.round((correct / inputs.length) * 100);
+    const emoji = pct === 100 ? '🎉' : pct >= 70 ? '👍' : '💪';
+    scoreEl.innerHTML = emoji + ' ' + correct + '/' + inputs.length + ' correctas (' + pct + '%)';
+    scoreEl.classList.add('visible');
+    updateTotalScore();
+  }
+}
+
+// ===================== MULTIPLE CHOICE =====================
+const mcScores = {};
+
+function checkMC(btn, sectionId) {
+  const parent = btn.closest('.exercise-line');
+  const buttons = parent.querySelectorAll('.mc-option');
+  if (buttons[0].classList.contains('correct') || buttons[0].classList.contains('wrong')) return;
+
+  const isCorrect = btn.dataset.correct === 'true';
+  if (!mcScores[sectionId]) mcScores[sectionId] = { correct: 0, total: 0, answered: new Set() };
+
+  const questionId = Array.from(parent.parentElement.querySelectorAll('.exercise-line')).indexOf(parent);
+  if (mcScores[sectionId].answered.has(questionId)) return;
+  mcScores[sectionId].answered.add(questionId);
+  mcScores[sectionId].total++;
+
+  if (isCorrect) {
+    btn.classList.add('correct');
+    mcScores[sectionId].correct++;
+  } else {
+    btn.classList.add('wrong');
+    buttons.forEach(b => {
+      if (b.dataset.correct === 'true') b.classList.add('reveal-correct');
+    });
+  }
+
+  buttons.forEach(b => { b.style.pointerEvents = 'none'; });
+
+  const scoreEl = document.getElementById(sectionId + '-score');
+  const s = mcScores[sectionId];
+  const pct = Math.round((s.correct / s.total) * 100);
+  const emoji = pct === 100 ? '🎉' : pct >= 70 ? '👍' : '💪';
+  scoreEl.innerHTML = emoji + ' ' + s.correct + '/' + s.total + ' correctas (' + pct + '%)';
+  scoreEl.classList.add('visible');
+  updateTotalScore();
+}
+
+// ===================== TOTAL SCORE =====================
+function updateTotalScore() {
+  let totalCorrect = 0, totalPossible = 0;
+
+  // Fill-in sections
+  const fillSections = ['ex1b', 'ex2d', 'ex3f', 'ex4g', 'ex6i'];
+  fillSections.forEach(id => {
+    const s = document.getElementById(id);
+    if (s) {
+      s.querySelectorAll('.answer-input').forEach(input => {
+        if (input.value.trim() !== '') {
+          totalPossible++;
+          if (input.classList.contains('correct')) totalCorrect++;
+        }
+      });
+    }
+  });
+
+  // MC sections
+  Object.values(mcScores).forEach(s => {
+    totalCorrect += s.correct;
+    totalPossible += s.total;
+  });
+
+  // Match
+  if (matchState['match1']) {
+    totalCorrect += matchState['match1'].score;
+    totalPossible += matchState['match1'].total;
+  }
+
+  const pct = totalPossible > 0 ? Math.round((totalCorrect / totalPossible) * 100) : 0;
+  document.getElementById('totalScore').textContent = pct + '%';
+  const scoreEl = document.querySelector('.total-score-container');
+  scoreEl.style.borderColor = pct >= 80 ? '#22C55E' : pct >= 60 ? '#F59E0B' : '#EF4444';
+}
+
+// ===================== EMOJI SELF-CHECK =====================
+function selectEmoji(btn) {
+  const group = btn.closest('.emoji-options');
+  group.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+</script>
+</body>
+</html>

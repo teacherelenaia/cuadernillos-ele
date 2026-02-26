@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>👋 ¡HOLA! 🌍 - Cuadernillo 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--primary:#6D28D9;--secondary:#EC4899;--accent:#F59E0B;--green:#22C55E;--red:#EF4444;--dark:#2D1B69;--light:#FAF5FF;--text:#1E293B;--muted:#64748B;--border:#E9D5FF;--correct-bg:#DCFCE7;--correct-border:#22C55E;--wrong-bg:#FEE2E2;--wrong-border:#EF4444;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Nunito',sans-serif;background:var(--light);color:var(--text);line-height:1.6;background-image:radial-gradient(circle at 10% 20%,rgba(109,40,217,0.08) 0%,transparent 50%),radial-gradient(circle at 90% 80%,rgba(236,72,153,0.07) 0%,transparent 50%);}
+  .header{background:linear-gradient(135deg,#6D28D9 0%,#EC4899 60%,#F59E0B 100%);padding:2.5rem 2rem 3rem;text-align:center;position:relative;overflow:hidden;}
+  .header::after{content:'';position:absolute;bottom:-20px;left:0;right:0;height:42px;background:var(--light);border-radius:50% 50% 0 0/42px 42px 0 0;}
+  .header-badge{display:inline-block;background:rgba(255,255,255,0.22);color:white;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:.3rem 1rem;border-radius:999px;margin-bottom:.8rem;border:1px solid rgba(255,255,255,0.35);}
+  .header h1{font-family:'Baloo 2',cursive;font-size:clamp(2rem,6vw,3.4rem);font-weight:800;color:white;text-shadow:3px 3px 0 rgba(0,0,0,.15);margin-bottom:.3rem;}
+  .header p{color:rgba(255,255,255,.9);font-size:1.05rem;font-weight:600;margin-bottom:1.5rem;}
+  .student-info{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1rem;}
+  .info-field{background:rgba(255,255,255,.92);border-radius:12px;padding:.45rem 1.1rem;display:flex;align-items:center;gap:.5rem;font-size:.88rem;font-weight:700;color:var(--dark);}
+  .info-field span{color:var(--muted);font-weight:600;}
+  .info-field input{border:none;outline:none;background:transparent;font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:700;color:var(--dark);width:120px;}
+  .container{max-width:900px;margin:0 auto;padding:2rem 1.5rem 4rem;}
+  .tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:2rem;}
+  @media(max-width:600px){.tips-grid{grid-template-columns:1fr;}}
+  .tip-card{background:white;border-radius:16px;padding:1.4rem;border:2px solid var(--border);box-shadow:0 2px 12px rgba(109,40,217,.07);}
+  .tip-card h3{font-family:'Baloo 2',cursive;font-size:1rem;font-weight:700;margin-bottom:.7rem;display:flex;align-items:center;gap:.4rem;}
+  .tip-card ul{list-style:none;}
+  .tip-card ul li{padding:.22rem 0;font-size:.88rem;display:flex;align-items:flex-start;gap:.4rem;}
+  .tip-card ul li::before{content:'•';color:var(--primary);font-weight:900;}
+  .section{background:white;border-radius:20px;padding:2rem;margin-bottom:2rem;border:2px solid #E2E8F0;box-shadow:0 4px 20px rgba(0,0,0,.05);position:relative;overflow:hidden;}
+  .section::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--primary),var(--secondary),var(--accent));}
+  .section-title{font-family:'Baloo 2',cursive;font-size:1.5rem;font-weight:800;color:var(--dark);display:flex;align-items:center;gap:.6rem;margin-bottom:.3rem;}
+  .section-subtitle{font-size:.88rem;color:var(--muted);margin-bottom:1.5rem;font-weight:600;}
+  .grammar-box{background:linear-gradient(135deg,#EDE9FE,#DDD6FE);border:2px solid #8B5CF6;border-radius:14px;padding:1.3rem 1.5rem;margin-bottom:1.5rem;}
+  .grammar-box h4{font-family:'Baloo 2',cursive;color:#5B21B6;font-size:1rem;font-weight:800;margin-bottom:.8rem;}
+  table{width:100%;border-collapse:collapse;margin-bottom:1.1rem;font-size:.9rem;}
+  th{background:linear-gradient(135deg,#2D1B69,#4C1D95);color:white;padding:.65rem 1rem;text-align:left;font-weight:700;font-size:.83rem;}
+  th:first-child{border-radius:8px 0 0 0;}th:last-child{border-radius:0 8px 0 0;}
+  td{padding:.6rem 1rem;border-bottom:1px solid #E2E8F0;vertical-align:middle;}
+  tr:nth-child(even) td{background:#F8FAFC;}
+  tr:last-child td{border-bottom:none;}
+  .vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:.7rem;margin-bottom:1.5rem;}
+  .vocab-card{background:linear-gradient(135deg,#FAF5FF,#EDE9FE);border:2px solid #C4B5FD;border-radius:12px;padding:.7rem;text-align:center;transition:transform .2s;}
+  .vocab-card:hover{transform:translateY(-2px);}
+  .vocab-card .emoji{font-size:1.8rem;display:block;margin-bottom:.2rem;}
+  .vocab-card .word{font-weight:800;font-size:.82rem;color:var(--dark);}
+  .vocab-card .translation{font-size:.7rem;color:var(--muted);font-weight:600;}
+  .exercise-label{font-family:'Baloo 2',cursive;font-size:1rem;font-weight:700;color:var(--primary);margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem;}
+  .exercise-label .badge{background:var(--primary);color:white;padding:.18rem .65rem;border-radius:999px;font-size:.78rem;font-weight:800;}
+  .exercise-line{display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem;flex-wrap:wrap;}
+  .exercise-num{background:var(--dark);color:white;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;flex-shrink:0;}
+  .exercise-text{font-size:.93rem;color:var(--text);}
+  .answer-input{border:2px solid #E2E8F0;border-radius:8px;padding:.33rem .75rem;font-family:'Nunito',sans-serif;font-size:.93rem;font-weight:700;outline:none;width:140px;transition:border-color .2s,background .2s;background:#F8FAFC;}
+  .answer-input:focus{border-color:var(--primary);background:white;}
+  .answer-input.correct{border-color:var(--correct-border)!important;background:var(--correct-bg)!important;color:#166534;}
+  .answer-input.wrong{border-color:var(--wrong-border)!important;background:var(--wrong-bg)!important;color:#991B1B;}
+  .feedback-icon{font-size:1.1rem;opacity:0;transition:opacity .2s;}
+  .feedback-icon.visible{opacity:1;}
+  .hint-text{font-size:.78rem;color:#991B1B;font-weight:700;opacity:0;transition:opacity .2s;}
+  .hint-text.visible{opacity:1;}
+  .check-btn{background:linear-gradient(135deg,var(--primary),#4C1D95);color:white;border:none;border-radius:12px;padding:.55rem 1.4rem;font-family:'Baloo 2',cursive;font-size:.98rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:.4rem;margin-top:.9rem;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 12px rgba(109,40,217,.28);}
+  .check-btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(109,40,217,.38);}
+  .score-display{display:none;background:linear-gradient(135deg,#ECFDF5,#D1FAE5);border:2px solid var(--green);border-radius:12px;padding:.7rem 1.1rem;margin-top:.7rem;font-weight:700;color:#065F46;font-size:.92rem;align-items:center;gap:.4rem;}
+  .score-display.visible{display:flex;}
+  .mc-options{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin:.4rem 0 .4rem 2rem;}
+  @media(max-width:500px){.mc-options{grid-template-columns:1fr;}}
+  .mc-option{padding:.42rem .85rem;border:2px solid #E2E8F0;border-radius:10px;cursor:pointer;font-size:.86rem;font-weight:700;transition:all .15s;background:white;text-align:left;}
+  .mc-option:hover{border-color:var(--primary);background:#FAF5FF;}
+  .mc-option.correct{border-color:var(--green);background:var(--correct-bg);color:#166534;pointer-events:none;}
+  .mc-option.wrong{border-color:var(--red);background:var(--wrong-bg);color:#991B1B;pointer-events:none;}
+  .mc-option.reveal-correct{border-color:var(--green);background:var(--correct-bg);color:#166534;}
+  .match-container{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;margin-bottom:1rem;}
+  @media(max-width:500px){.match-container{grid-template-columns:1fr;}}
+  .match-column h5{font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:.7rem;}
+  .match-item{padding:.45rem .75rem;border:2px solid #E2E8F0;border-radius:10px;margin-bottom:.45rem;font-size:.88rem;font-weight:700;cursor:pointer;transition:all .18s;background:white;display:flex;align-items:center;gap:.4rem;user-select:none;}
+  .match-item:hover{border-color:var(--primary);background:#FAF5FF;}
+  .match-item.selected{border-color:var(--secondary);background:#FDF2F8;color:var(--secondary);}
+  .match-item.matched-correct{border-color:var(--green);background:var(--correct-bg);color:#166534;pointer-events:none;}
+  .match-item.matched-wrong{border-color:var(--red);background:var(--wrong-bg);color:#991B1B;}
+  .dialogue{background:linear-gradient(135deg,#FAF5FF,#EDE9FE);border:2px solid #C4B5FD;border-radius:14px;padding:1.3rem 1.5rem;margin:1rem 0;font-size:.93rem;line-height:1.9;}
+  .dialogue strong{color:#5B21B6;}
+  .open-area{width:100%;border:2px solid #E2E8F0;border-radius:12px;padding:.8rem 1rem;font-family:'Nunito',sans-serif;font-size:.93rem;min-height:88px;resize:vertical;outline:none;transition:border-color .2s;line-height:1.6;}
+  .open-area:focus{border-color:var(--primary);}
+  .self-check{background:linear-gradient(135deg,#F0FDF4,#DCFCE7);border:2px solid var(--green);border-radius:16px;padding:1.5rem;margin-bottom:2rem;}
+  .self-check h3{font-family:'Baloo 2',cursive;font-size:1.2rem;font-weight:800;color:#065F46;margin-bottom:1rem;}
+  .check-item{display:flex;align-items:center;justify-content:space-between;padding:.55rem 0;border-bottom:1px solid rgba(34,197,94,.2);gap:1rem;flex-wrap:wrap;}
+  .check-item:last-child{border-bottom:none;}
+  .check-item p{font-size:.88rem;font-weight:600;color:#065F46;}
+  .emoji-options{display:flex;gap:.45rem;}
+  .emoji-btn{font-size:1.35rem;cursor:pointer;padding:.18rem .35rem;border-radius:8px;transition:transform .15s,background .15s;border:2px solid transparent;background:none;line-height:1;}
+  .emoji-btn:hover{transform:scale(1.2);}
+  .emoji-btn.selected{background:rgba(34,197,94,.15);border-color:var(--green);transform:scale(1.15);}
+  .autocorrect-banner{background:linear-gradient(135deg,#EDE9FE,#DDD6FE);border:2px solid #8B5CF6;border-radius:14px;padding:1rem 1.4rem;margin-bottom:2rem;display:flex;align-items:center;gap:1rem;font-size:.9rem;font-weight:600;color:#4C1D95;}
+  .autocorrect-banner .icon{font-size:1.8rem;flex-shrink:0;}
+  .total-score-container{position:fixed;top:1rem;right:1rem;background:white;border:3px solid var(--primary);border-radius:16px;padding:.65rem 1.1rem;box-shadow:0 6px 24px rgba(109,40,217,.18);z-index:100;text-align:center;min-width:95px;}
+  .score-label{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+  .score-number{font-family:'Baloo 2',cursive;font-size:1.75rem;font-weight:800;color:var(--primary);line-height:1;}
+  .congrats{background:linear-gradient(135deg,var(--primary),var(--secondary));color:white;border-radius:20px;padding:2.5rem;text-align:center;margin-bottom:2rem;}
+  .congrats h2{font-family:'Baloo 2',cursive;font-size:2rem;font-weight:800;margin-bottom:.5rem;text-shadow:2px 2px 0 rgba(0,0,0,.15);}
+  .congrats p{font-size:1.05rem;opacity:.92;font-weight:600;}
+  .next-badge{display:inline-block;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.45);color:white;padding:.55rem 1.4rem;border-radius:999px;font-weight:800;font-size:1rem;margin-top:1rem;}
+  hr.divider{border:none;border-top:2px solid #E2E8F0;margin:1.5rem 0;}
+  @media(max-width:600px){.total-score-container{top:auto;bottom:1rem;right:1rem;}.section{padding:1.3rem;}.container{padding:1.2rem 1rem 4rem;}}
+  @keyframes popIn{0%{transform:scale(.8);opacity:0}80%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+  .stagger-in>*{opacity:0;animation:popIn .4s ease forwards;}
+  .stagger-in>*:nth-child(1){animation-delay:.07s}.stagger-in>*:nth-child(2){animation-delay:.14s}.stagger-in>*:nth-child(3){animation-delay:.21s}.stagger-in>*:nth-child(4){animation-delay:.28s}.stagger-in>*:nth-child(5){animation-delay:.35s}.stagger-in>*:nth-child(6){animation-delay:.42s}
+</style>
+</head>
+<body>
+<div class="total-score-container"><div class="score-label">Puntuación</div><div class="score-number" id="totalScore">0%</div></div>
+<div class="header">
+  <div class="header-badge">Cuadernillo 1 · Nivel A1</div>
+  <h1>👋 ¡HOLA! 🌍</h1>
+  <p>Español para Extranjeros - Primeros Pasos</p>
+  <div class="student-info">
+    <div class="info-field"><span>Nombre:</span><input type="text" placeholder="Tu nombre aquí"></div>
+    <div class="info-field"><span>País:</span><input type="text" placeholder="Tu país"></div>
+    <div class="info-field"><span>Fecha:</span><input type="text" placeholder="dd/mm/aaaa"></div>
+  </div>
+</div>
+<div class="container">
+  <div class="autocorrect-banner"><span class="icon">🤖</span><div><strong>¡Cuadernillo autocorregible!</strong> Escribe tu respuesta y pulsa <em>Comprobar</em>. ✅ verde = correcto · ❌ rojo = incorrecto (con la solución).</div></div>
+  <div class="tips-grid stagger-in">
+    <div class="tip-card"><h3>💡 Cómo usar este cuadernillo</h3><ul><li>Lee las cajas de gramática con atención</li><li>Usa los bancos de palabras para ayudarte</li><li>Practica la pronunciación en voz alta</li><li>Pulsa "Comprobar" para autocorregirte</li><li>Pregunta al profesor si necesitas ayuda</li></ul></div>
+    <div class="tip-card"><h3>🎯 Objetivos de aprendizaje</h3><ul><li>Saludar y despedirse</li><li>Presentarte</li><li>Decir tu nacionalidad y país</li><li>Usar el verbo SER</li><li>Contar del 0 al 20</li><li>El alfabeto español</li></ul></div>
+  </div>
+
+  <!-- 1.1 -->
+  <div class="section">
+    <div class="section-title">👋 1.1 Saludos y despedidas</div>
+    <div class="section-subtitle">Greetings and goodbyes / ¿Cómo saludamos?</div>
+    <table><thead><tr><th>Español</th><th>English</th><th>¿Cuándo?</th></tr></thead><tbody>
+      <tr><td>Buenos días ☀️</td><td>Good morning</td><td>Por la mañana</td></tr>
+      <tr><td>Buenas tardes 🌤️</td><td>Good afternoon</td><td>Por la tarde</td></tr>
+      <tr><td>Buenas noches 🌙</td><td>Good evening/night</td><td>Por la noche</td></tr>
+      <tr><td>Hola 👋</td><td>Hi/Hello</td><td>Siempre</td></tr>
+      <tr><td>Adiós 👋</td><td>Goodbye</td><td>Al despedirse</td></tr>
+      <tr><td>Hasta luego 🙋</td><td>See you later</td><td>Al despedirse</td></tr>
+    </tbody></table>
+    <div class="exercise-label"><div class="badge">A</div> Completa los diálogos / Complete the dialogues</div>
+    <p style="font-size:.83rem;color:var(--muted);margin-bottom:1rem;font-style:italic;font-weight:600;">Banco de palabras: Buenas tardes · Hola · Hasta luego · Muy bien · Buenos días</p>
+    <div id="ex1a">
+      <div class="exercise-line"><div class="exercise-num">1</div><span class="exercise-text">— ¡ </span><input class="answer-input" data-answer="Buenos días" placeholder="..." style="width:150px;"><span class="exercise-text"> ! ☀️ — ¡Buenos días!</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">2</div><span class="exercise-text">— ¿Qué tal? — </span><input class="answer-input" data-answer="Muy bien" placeholder="..." style="width:130px;"><span class="exercise-text">, gracias.</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">3</div><span class="exercise-text">— </span><input class="answer-input" data-answer="Buenas tardes" placeholder="..." style="width:165px;"><span class="exercise-text"> 🌤️ — ¡Buenas tardes!</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">4</div><span class="exercise-text">— Adiós. — ¡ </span><input class="answer-input" data-answer="Hasta luego" placeholder="..." style="width:145px;"><span class="exercise-text"> ! 🙋</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+    </div>
+    <button class="check-btn" onclick="checkFillIn('ex1a')">✅ Comprobar respuestas</button>
+    <div id="ex1a-score" class="score-display"></div>
+  </div>
+
+  <!-- 1.2 -->
+  <div class="section">
+    <div class="section-title">🙋 1.2 Presentaciones</div>
+    <div class="section-subtitle">Introductions / ¿Cómo te llamas?</div>
+    <div class="grammar-box"><h4>📝 Cómo presentarte / How to introduce yourself</h4>
+      <table><thead><tr><th>Español</th><th>English</th></tr></thead><tbody>
+        <tr><td><strong>Me llamo...</strong></td><td>My name is...</td></tr>
+        <tr><td><strong>Soy...</strong></td><td>I am...</td></tr>
+        <tr><td><strong>Soy de...</strong></td><td>I'm from...</td></tr>
+        <tr><td><strong>Tengo ... años.</strong></td><td>I am ... years old.</td></tr>
+      </tbody></table>
+    </div>
+    <div class="exercise-label"><div class="badge">B</div> Completa las preguntas y respuestas / Complete questions and answers</div>
+    <div id="ex2b">
+      <div class="exercise-line"><div class="exercise-num">1</div><span class="exercise-text">— ¿Cómo te </span><input class="answer-input" data-answer="llamas" placeholder="..." style="width:110px;"><span class="exercise-text">? — Me llamo Ana.</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">2</div><span class="exercise-text">— ¿De dónde </span><input class="answer-input" data-answer="eres" placeholder="..." style="width:100px;"><span class="exercise-text">? — Soy de España.</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">3</div><span class="exercise-text">— ¿Cuántos años </span><input class="answer-input" data-answer="tienes" placeholder="..." style="width:110px;"><span class="exercise-text">? — Tengo 15 años.</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">4</div><span class="exercise-text">— ¿Cómo </span><input class="answer-input" data-answer="estás" placeholder="..." style="width:100px;"><span class="exercise-text">? — Estoy bien, gracias.</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+    </div>
+    <button class="check-btn" onclick="checkFillIn('ex2b')">✅ Comprobar respuestas</button>
+    <div id="ex2b-score" class="score-display"></div>
+  </div>
+
+  <!-- 1.3 -->
+  <div class="section">
+    <div class="section-title">🌍 1.3 Países y nacionalidades</div>
+    <div class="section-subtitle">Countries and nationalities / Nacionalidades</div>
+    <div class="grammar-box"><h4>📝 Nacionalidades — género / Gender of nationalities</h4>
+      <table><thead><tr><th>País</th><th>Masculino</th><th>Femenino</th></tr></thead><tbody>
+        <tr><td>España 🇪🇸</td><td>español</td><td>española</td></tr>
+        <tr><td>Francia 🇫🇷</td><td>francés</td><td>francesa</td></tr>
+        <tr><td>Inglaterra 🏴󠁧󠁢󠁥󠁮󠁧󠁿</td><td>inglés</td><td>inglesa</td></tr>
+        <tr><td>Italia 🇮🇹</td><td>italiano</td><td>italiana</td></tr>
+        <tr><td>Alemania 🇩🇪</td><td>alemán</td><td>alemana</td></tr>
+        <tr><td>China 🇨🇳</td><td>chino</td><td>china</td></tr>
+        <tr><td>Japón 🇯🇵</td><td>japonés</td><td>japonesa</td></tr>
+      </tbody></table>
+    </div>
+    <div class="exercise-label"><div class="badge">C</div> Completa con la nacionalidad correcta / Complete with the correct nationality</div>
+    <div id="ex3c">
+      <div class="exercise-line"><div class="exercise-num">1</div><span class="exercise-text">María es de España. Ella es </span><input class="answer-input" data-answer="española" placeholder="..." style="width:120px;"><span class="exercise-text">. 🇪🇸</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">2</div><span class="exercise-text">Pierre es de Francia. Él es </span><input class="answer-input" data-answer="francés" placeholder="..." style="width:110px;"><span class="exercise-text">. 🇫🇷</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">3</div><span class="exercise-text">Anna es de Alemania. Ella es </span><input class="answer-input" data-answer="alemana" placeholder="..." style="width:115px;"><span class="exercise-text">. 🇩🇪</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">4</div><span class="exercise-text">Marco es de Italia. Él es </span><input class="answer-input" data-answer="italiano" placeholder="..." style="width:115px;"><span class="exercise-text">. 🇮🇹</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">5</div><span class="exercise-text">Sarah es de Inglaterra. Ella es </span><input class="answer-input" data-answer="inglesa" placeholder="..." style="width:110px;"><span class="exercise-text">. 🏴󠁧󠁢󠁥󠁮󠁧󠁿</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+    </div>
+    <button class="check-btn" onclick="checkFillIn('ex3c')">✅ Comprobar respuestas</button>
+    <div id="ex3c-score" class="score-display"></div>
+  </div>
+
+  <!-- 1.4 -->
+  <div class="section">
+    <div class="section-title">✏️ 1.4 Verbo SER</div>
+    <div class="section-subtitle">Verb TO BE / Para nombre, nacionalidad, profesión</div>
+    <div class="grammar-box"><h4>📝 Conjugación de SER / Conjugation of SER</h4>
+      <table><thead><tr><th>Pronombre</th><th>SER</th><th>Ejemplo</th></tr></thead><tbody>
+        <tr><td>Yo</td><td><strong>soy</strong></td><td>Yo soy español</td></tr>
+        <tr><td>Tú</td><td><strong>eres</strong></td><td>Tú eres estudiante</td></tr>
+        <tr><td>Él/Ella</td><td><strong>es</strong></td><td>Ella es profesora</td></tr>
+        <tr><td>Nosotros/as</td><td><strong>somos</strong></td><td>Somos amigos</td></tr>
+        <tr><td>Vosotros/as</td><td><strong>sois</strong></td><td>Vosotros sois jóvenes</td></tr>
+        <tr><td>Ellos/Ellas</td><td><strong>son</strong></td><td>Ellos son italianos</td></tr>
+      </tbody></table>
+    </div>
+    <div class="exercise-label"><div class="badge">D</div> Completa con la forma correcta de SER</div>
+    <div id="ex4d">
+      <div class="exercise-line"><div class="exercise-num">1</div><span class="exercise-text">Yo </span><input class="answer-input" data-answer="soy" placeholder="..." style="width:90px;"><span class="exercise-text"> de España.</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">2</div><span class="exercise-text">Tú </span><input class="answer-input" data-answer="eres" placeholder="..." style="width:90px;"><span class="exercise-text"> estudiante.</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">3</div><span class="exercise-text">Ella </span><input class="answer-input" data-answer="es" placeholder="..." style="width:80px;"><span class="exercise-text"> profesora.</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">4</div><span class="exercise-text">Nosotros </span><input class="answer-input" data-answer="somos" placeholder="..." style="width:100px;"><span class="exercise-text"> amigos.</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">5</div><span class="exercise-text">Ellos </span><input class="answer-input" data-answer="son" placeholder="..." style="width:90px;"><span class="exercise-text"> de Francia.</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">6</div><span class="exercise-text">Vosotros </span><input class="answer-input" data-answer="sois" placeholder="..." style="width:90px;"><span class="exercise-text"> alemanes.</span><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+    </div>
+    <button class="check-btn" onclick="checkFillIn('ex4d')">✅ Comprobar respuestas</button>
+    <div id="ex4d-score" class="score-display"></div>
+    <hr class="divider">
+    <div class="exercise-label"><div class="badge">E</div> Opción múltiple / Multiple choice</div>
+    <div id="ex4e">
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.35rem;"><div class="exercise-num">1</div><span class="exercise-text">I am a student. →</span></div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex4e')">Yo soy estudiante.</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex4e')">Yo eres estudiante.</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.35rem;"><div class="exercise-num">2</div><span class="exercise-text">We are friends. →</span></div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex4e')">Nosotros son amigos.</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex4e')">Nosotros somos amigos.</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.35rem;"><div class="exercise-num">3</div><span class="exercise-text">She is my teacher. →</span></div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex4e')">Ella es mi profesora.</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex4e')">Ella soy mi profesora.</button>
+        </div>
+      </div>
+    </div>
+    <div id="ex4e-score" class="score-display"></div>
+  </div>
+
+  <!-- 1.5 -->
+  <div class="section">
+    <div class="section-title">🔢 1.5 Números 0–20</div>
+    <div class="section-subtitle">Numbers / Los primeros números</div>
+    <div class="vocab-grid stagger-in">
+      <div class="vocab-card"><span class="emoji">0️⃣</span><div class="word">cero</div></div>
+      <div class="vocab-card"><span class="emoji">1️⃣</span><div class="word">uno</div></div>
+      <div class="vocab-card"><span class="emoji">2️⃣</span><div class="word">dos</div></div>
+      <div class="vocab-card"><span class="emoji">3️⃣</span><div class="word">tres</div></div>
+      <div class="vocab-card"><span class="emoji">4️⃣</span><div class="word">cuatro</div></div>
+      <div class="vocab-card"><span class="emoji">5️⃣</span><div class="word">cinco</div></div>
+      <div class="vocab-card"><span class="emoji">6️⃣</span><div class="word">seis</div></div>
+      <div class="vocab-card"><span class="emoji">7️⃣</span><div class="word">siete</div></div>
+      <div class="vocab-card"><span class="emoji">8️⃣</span><div class="word">ocho</div></div>
+      <div class="vocab-card"><span class="emoji">9️⃣</span><div class="word">nueve</div></div>
+      <div class="vocab-card"><span class="emoji">🔟</span><div class="word">diez</div></div>
+      <div class="vocab-card"><span class="emoji">1️⃣1️⃣</span><div class="word">once</div></div>
+      <div class="vocab-card"><span class="emoji">1️⃣2️⃣</span><div class="word">doce</div></div>
+      <div class="vocab-card"><span class="emoji">1️⃣3️⃣</span><div class="word">trece</div></div>
+      <div class="vocab-card"><span class="emoji">1️⃣4️⃣</span><div class="word">catorce</div></div>
+      <div class="vocab-card"><span class="emoji">1️⃣5️⃣</span><div class="word">quince</div></div>
+      <div class="vocab-card"><span class="emoji">1️⃣6️⃣</span><div class="word">dieciséis</div></div>
+      <div class="vocab-card"><span class="emoji">1️⃣7️⃣</span><div class="word">diecisiete</div></div>
+      <div class="vocab-card"><span class="emoji">1️⃣8️⃣</span><div class="word">dieciocho</div></div>
+      <div class="vocab-card"><span class="emoji">1️⃣9️⃣</span><div class="word">diecinueve</div></div>
+      <div class="vocab-card"><span class="emoji">2️⃣0️⃣</span><div class="word">veinte</div></div>
+    </div>
+    <div class="exercise-label"><div class="badge">F</div> Escribe los números en español / Write the numbers in Spanish</div>
+    <div id="ex5f">
+      <div class="exercise-line"><div class="exercise-num">1</div><span class="exercise-text">7 → </span><input class="answer-input" data-answer="siete" placeholder="..." style="width:110px;"><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">2</div><span class="exercise-text">13 → </span><input class="answer-input" data-answer="trece" placeholder="..." style="width:110px;"><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">3</div><span class="exercise-text">18 → </span><input class="answer-input" data-answer="dieciocho" placeholder="..." style="width:130px;"><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">4</div><span class="exercise-text">5 → </span><input class="answer-input" data-answer="cinco" placeholder="..." style="width:110px;"><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">5</div><span class="exercise-text">20 → </span><input class="answer-input" data-answer="veinte" placeholder="..." style="width:110px;"><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+      <div class="exercise-line"><div class="exercise-num">6</div><span class="exercise-text">11 → </span><input class="answer-input" data-answer="once" placeholder="..." style="width:110px;"><span class="feedback-icon">❓</span><span class="hint-text"></span></div>
+    </div>
+    <button class="check-btn" onclick="checkFillIn('ex5f')">✅ Comprobar respuestas</button>
+    <div id="ex5f-score" class="score-display"></div>
+  </div>
+
+  <!-- SELF CHECK -->
+  <div class="self-check">
+    <h3>✅ Autoevaluación / Self-check</h3>
+    <p style="font-size:.84rem;color:#065F46;margin-bottom:1rem;font-weight:600;">Haz clic en el emoji que representa tu nivel:</p>
+    <div class="check-item"><p>Puedo saludar y despedirme / I can greet and say goodbye</p><div class="emoji-options"><button class="emoji-btn" onclick="selectEmoji(this)">😀</button><button class="emoji-btn" onclick="selectEmoji(this)">🙂</button><button class="emoji-btn" onclick="selectEmoji(this)">😐</button></div></div>
+    <div class="check-item"><p>Puedo presentarme / I can introduce myself</p><div class="emoji-options"><button class="emoji-btn" onclick="selectEmoji(this)">😀</button><button class="emoji-btn" onclick="selectEmoji(this)">🙂</button><button class="emoji-btn" onclick="selectEmoji(this)">😐</button></div></div>
+    <div class="check-item"><p>Puedo decir mi nacionalidad / I can say my nationality</p><div class="emoji-options"><button class="emoji-btn" onclick="selectEmoji(this)">😀</button><button class="emoji-btn" onclick="selectEmoji(this)">🙂</button><button class="emoji-btn" onclick="selectEmoji(this)">😐</button></div></div>
+    <div class="check-item"><p>Puedo usar el verbo SER / I can use the verb SER</p><div class="emoji-options"><button class="emoji-btn" onclick="selectEmoji(this)">😀</button><button class="emoji-btn" onclick="selectEmoji(this)">🙂</button><button class="emoji-btn" onclick="selectEmoji(this)">😐</button></div></div>
+    <div class="check-item"><p>Puedo contar del 0 al 20 / I can count from 0 to 20</p><div class="emoji-options"><button class="emoji-btn" onclick="selectEmoji(this)">😀</button><button class="emoji-btn" onclick="selectEmoji(this)">🙂</button><button class="emoji-btn" onclick="selectEmoji(this)">😐</button></div></div>
+  </div>
+  <div class="congrats">
+    <h2>🎉 ¡Excelente trabajo!</h2>
+    <p>Has completado el Cuadernillo 1 / You have completed Cuadernillo 1!</p>
+    <div class="next-badge">👨‍👩‍👧‍👦 Cuadernillo 2 → Mi Familia y Yo</div>
+  </div>
+</div>
+<script>
+function normalizeAnswer(str){return str.trim().toLowerCase().replace(/á/g,'a').replace(/é/g,'e').replace(/í/g,'i').replace(/ó/g,'o').replace(/ú/g,'u').replace(/ü/g,'u').replace(/ñ/g,'n');}
+function checkFillIn(sectionId){const section=document.getElementById(sectionId);const inputs=section.querySelectorAll('.answer-input');let correct=0;inputs.forEach(input=>{const userAnswer=normalizeAnswer(input.value);const correctAnswer=normalizeAnswer(input.dataset.answer);const line=input.closest('.exercise-line');const feedbackIcon=line.querySelector('.feedback-icon');const hintText=line.querySelector('.hint-text');input.classList.remove('correct','wrong');feedbackIcon.classList.remove('visible');hintText.classList.remove('visible');if(userAnswer===correctAnswer){input.classList.add('correct');feedbackIcon.textContent='✅';feedbackIcon.classList.add('visible');correct++;}else if(userAnswer!==''){input.classList.add('wrong');feedbackIcon.textContent='❌';feedbackIcon.classList.add('visible');hintText.textContent='→ '+input.dataset.answer;hintText.classList.add('visible');}else{feedbackIcon.textContent='❓';feedbackIcon.classList.add('visible');}});const filledCount=Array.from(inputs).filter(i=>i.value.trim()!=='').length;if(filledCount>0){const scoreEl=document.getElementById(sectionId+'-score');const pct=Math.round((correct/inputs.length)*100);const emoji=pct===100?'🎉':pct>=70?'👍':'💪';scoreEl.innerHTML=emoji+' '+correct+'/'+inputs.length+' correctas ('+pct+'%)';scoreEl.classList.add('visible');updateTotalScore();}}
+const mcScores={};function checkMC(btn,sectionId){const parent=btn.closest('.exercise-line');const buttons=parent.querySelectorAll('.mc-option');if(!mcScores[sectionId])mcScores[sectionId]={correct:0,total:0,answered:new Set()};const questionId=Array.from(parent.parentElement.querySelectorAll('.exercise-line')).indexOf(parent);if(mcScores[sectionId].answered.has(questionId))return;mcScores[sectionId].answered.add(questionId);mcScores[sectionId].total++;const isCorrect=btn.dataset.correct==='true';if(isCorrect){btn.classList.add('correct');mcScores[sectionId].correct++;}else{btn.classList.add('wrong');buttons.forEach(b=>{if(b.dataset.correct==='true')b.classList.add('reveal-correct');});}buttons.forEach(b=>{b.style.pointerEvents='none';});const scoreEl=document.getElementById(sectionId+'-score');const s=mcScores[sectionId];const pct=Math.round((s.correct/s.total)*100);const emoji=pct===100?'🎉':pct>=70?'👍':'💪';scoreEl.innerHTML=emoji+' '+s.correct+'/'+s.total+' correctas ('+pct+'%)';scoreEl.classList.add('visible');updateTotalScore();}
+function updateTotalScore(){let totalCorrect=0,totalPossible=0;['ex1a','ex2b','ex3c','ex4d','ex5f'].forEach(id=>{const s=document.getElementById(id);if(s)s.querySelectorAll('.answer-input').forEach(input=>{if(input.value.trim()!==''){totalPossible++;if(input.classList.contains('correct'))totalCorrect++;}});});Object.values(mcScores).forEach(s=>{totalCorrect+=s.correct;totalPossible+=s.total;});const pct=totalPossible>0?Math.round((totalCorrect/totalPossible)*100):0;document.getElementById('totalScore').textContent=pct+'%';document.querySelector('.total-score-container').style.borderColor=pct>=80?'#22C55E':pct>=60?'#F59E0B':'#6D28D9';}
+function selectEmoji(btn){const group=btn.closest('.emoji-options');group.querySelectorAll('.emoji-btn').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');}
+</script>
+</body>
+</html>

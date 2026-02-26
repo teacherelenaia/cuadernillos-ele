@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🩺 EL CUERPO Y LA SALUD 💊 - Cuadernillo 11</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #10B981;
+    --secondary: #3B82F6;
+    --accent: #F59E0B;
+    --purple: #8B5CF6;
+    --green: #22C55E;
+    --red: #EF4444;
+    --dark: #064E3B;
+    --light: #F0FDF4;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: #D1FAE5;
+    --correct-bg: #DCFCE7;
+    --correct-border: #22C55E;
+    --wrong-bg: #FEE2E2;
+    --wrong-border: #EF4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.6;
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(16,185,129,0.09) 0%, transparent 50%),
+      radial-gradient(circle at 90% 80%, rgba(59,130,246,0.07) 0%, transparent 50%);
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #059669 0%, #10B981 40%, #3B82F6 100%);
+    padding: 2.5rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '🩺💊🏥🩻🧬';
+    position: absolute;
+    font-size: 4rem;
+    opacity: 0.06;
+    top: -10px; right: -10px;
+    letter-spacing: 1rem;
+    pointer-events: none;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 0; right: 0;
+    height: 42px;
+    background: var(--light);
+    border-radius: 50% 50% 0 0 / 42px 42px 0 0;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.22);
+    color: white;
+    font-size: 0.78rem; font-weight: 800;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.3rem 1rem; border-radius: 999px;
+    margin-bottom: 0.8rem;
+    border: 1px solid rgba(255,255,255,0.35);
+  }
+  .header h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    font-weight: 800; color: white;
+    text-shadow: 3px 3px 0px rgba(0,0,0,0.15);
+    margin-bottom: 0.3rem;
+  }
+  .header p { color: rgba(255,255,255,0.88); font-size: 1.05rem; font-weight: 600; margin-bottom: 1.5rem; }
+  .student-info { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
+  .info-field {
+    background: rgba(255,255,255,0.92); border-radius: 12px;
+    padding: 0.45rem 1.1rem; display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.88rem; font-weight: 700; color: var(--dark);
+  }
+  .info-field span { color: var(--muted); font-weight: 600; }
+  .info-field input { border: none; outline: none; background: transparent; font-family: 'Nunito', sans-serif; font-size: 0.88rem; font-weight: 700; color: var(--dark); width: 120px; }
+
+  /* LAYOUT */
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 2rem; }
+  @media(max-width:600px){ .tips-grid { grid-template-columns: 1fr; } }
+  .tip-card { background: white; border-radius: 16px; padding: 1.4rem; border: 2px solid var(--border); box-shadow: 0 2px 12px rgba(16,185,129,0.07); }
+  .tip-card h3 { font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 700; margin-bottom: 0.7rem; display: flex; align-items: center; gap: 0.4rem; }
+  .tip-card ul { list-style: none; }
+  .tip-card ul li { padding: 0.22rem 0; font-size: 0.88rem; display: flex; align-items: flex-start; gap: 0.4rem; }
+  .tip-card ul li::before { content: '•'; color: var(--primary); font-weight: 900; }
+
+  /* SECTION */
+  .section {
+    background: white; border-radius: 20px; padding: 2rem;
+    margin-bottom: 2rem; border: 2px solid #E2E8F0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    position: relative; overflow: hidden;
+  }
+  .section::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+  }
+  .section-title { font-family: 'Baloo 2', cursive; font-size: 1.5rem; font-weight: 800; color: var(--dark); display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.3rem; }
+  .section-subtitle { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.5rem; font-weight: 600; }
+
+  /* GRAMMAR BOX */
+  .grammar-box { background: linear-gradient(135deg, #EDE9FE, #DDD6FE); border: 2px solid #8B5CF6; border-radius: 14px; padding: 1.3rem 1.5rem; margin-bottom: 1.5rem; }
+  .grammar-box h4 { font-family: 'Baloo 2', cursive; color: #5B21B6; font-size: 1rem; font-weight: 800; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.4rem; }
+
+  /* INFO BOX */
+  .info-box { background: linear-gradient(135deg, #ECFDF5, #D1FAE5); border: 2px solid #10B981; border-radius: 14px; padding: 1.1rem 1.4rem; margin-bottom: 1.2rem; font-size: 0.9rem; color: #064E3B; font-weight: 600; }
+  .info-box strong { color: #047857; }
+
+  /* VOCAB GRID */
+  .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px,1fr)); gap: 0.7rem; margin-bottom: 1.5rem; }
+  .vocab-card { background: linear-gradient(135deg, #F0FDF4, #DCFCE7); border: 2px solid #86EFAC; border-radius: 12px; padding: 0.7rem; text-align: center; transition: transform 0.2s, box-shadow 0.2s; }
+  .vocab-card:hover { transform: translateY(-2px); box-shadow: 0 5px 14px rgba(16,185,129,0.22); }
+  .vocab-card .emoji { font-size: 1.8rem; display: block; margin-bottom: 0.2rem; }
+  .vocab-card .word { font-weight: 800; font-size: 0.82rem; color: var(--dark); }
+  .vocab-card .translation { font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+
+  /* BODY DIAGRAM */
+  .body-diagram {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    justify-content: center; margin-bottom: 1.5rem;
+  }
+  .body-part {
+    background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+    border: 2px solid #93C5FD; border-radius: 10px;
+    padding: 0.5rem 0.9rem; font-size: 0.88rem; font-weight: 700;
+    color: #1D4ED8; display: flex; align-items: center; gap: 0.35rem;
+    transition: transform 0.15s;
+  }
+  .body-part:hover { transform: scale(1.04); }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; margin-bottom: 1.1rem; font-size: 0.9rem; }
+  th { background: linear-gradient(135deg, #064E3B, #065F46); color: white; padding: 0.65rem 1rem; text-align: left; font-weight: 700; font-size: 0.83rem; }
+  th:first-child { border-radius: 8px 0 0 0; } th:last-child { border-radius: 0 8px 0 0; }
+  td { padding: 0.6rem 1rem; border-bottom: 1px solid #E2E8F0; vertical-align: middle; }
+  tr:nth-child(even) td { background: #F8FAFC; }
+  tr:last-child td { border-bottom: none; }
+
+  /* EXERCISE */
+  .exercise-label { font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem; }
+  .exercise-label .badge { background: var(--primary); color: white; padding: 0.18rem 0.65rem; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
+  .exercise-line { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+  .exercise-num { background: var(--dark); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; flex-shrink: 0; }
+  .exercise-text { font-size: 0.93rem; color: var(--text); }
+
+  /* INPUTS */
+  .answer-input { border: 2px solid #E2E8F0; border-radius: 8px; padding: 0.33rem 0.75rem; font-family: 'Nunito', sans-serif; font-size: 0.93rem; font-weight: 700; outline: none; width: 140px; transition: border-color 0.2s, background 0.2s; background: #F8FAFC; }
+  .answer-input:focus { border-color: var(--primary); background: white; }
+  .answer-input.correct { border-color: var(--correct-border) !important; background: var(--correct-bg) !important; color: #166534; }
+  .answer-input.wrong { border-color: var(--wrong-border) !important; background: var(--wrong-bg) !important; color: #991B1B; }
+  .feedback-icon { font-size: 1.1rem; opacity: 0; transition: opacity 0.2s; }
+  .feedback-icon.visible { opacity: 1; }
+  .hint-text { font-size: 0.78rem; color: #991B1B; font-weight: 700; opacity: 0; transition: opacity 0.2s; }
+  .hint-text.visible { opacity: 1; }
+
+  /* BUTTONS */
+  .check-btn { background: linear-gradient(135deg, var(--primary), #059669); color: white; border: none; border-radius: 12px; padding: 0.55rem 1.4rem; font-family: 'Baloo 2', cursive; font-size: 0.98rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 0.4rem; margin-top: 0.9rem; transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 4px 12px rgba(16,185,129,0.28); }
+  .check-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(16,185,129,0.38); }
+  .check-btn:active { transform: translateY(0); }
+
+  /* SCORE */
+  .score-display { display: none; background: linear-gradient(135deg, #ECFDF5, #D1FAE5); border: 2px solid var(--green); border-radius: 12px; padding: 0.7rem 1.1rem; margin-top: 0.7rem; font-weight: 700; color: #065F46; font-size: 0.92rem; align-items: center; gap: 0.4rem; }
+  .score-display.visible { display: flex; }
+
+  /* MC */
+  .mc-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; margin: 0.4rem 0 0.4rem 2rem; }
+  @media(max-width:500px){ .mc-options { grid-template-columns: 1fr; } }
+  .mc-option { padding: 0.42rem 0.85rem; border: 2px solid #E2E8F0; border-radius: 10px; cursor: pointer; font-size: 0.86rem; font-weight: 700; transition: all 0.15s; background: white; text-align: left; }
+  .mc-option:hover { border-color: var(--primary); background: #ECFDF5; }
+  .mc-option.correct { border-color: var(--green); background: var(--correct-bg); color: #166534; pointer-events: none; }
+  .mc-option.wrong { border-color: var(--red); background: var(--wrong-bg); color: #991B1B; pointer-events: none; }
+  .mc-option.reveal-correct { border-color: var(--green); background: var(--correct-bg); color: #166534; }
+
+  /* MATCH */
+  .match-container { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; margin-bottom: 1rem; }
+  @media(max-width:500px){ .match-container { grid-template-columns: 1fr; } }
+  .match-column h5 { font-weight: 800; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.7rem; }
+  .match-item { padding: 0.45rem 0.75rem; border: 2px solid #E2E8F0; border-radius: 10px; margin-bottom: 0.45rem; font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all 0.18s; background: white; display: flex; align-items: center; gap: 0.4rem; user-select: none; }
+  .match-item:hover { border-color: var(--primary); background: #ECFDF5; }
+  .match-item.selected { border-color: var(--purple); background: #EDE9FE; color: var(--purple); }
+  .match-item.matched-correct { border-color: var(--green); background: var(--correct-bg); color: #166534; pointer-events: none; }
+  .match-item.matched-wrong { border-color: var(--red); background: var(--wrong-bg); color: #991B1B; }
+
+  /* DIALOGUE */
+  .dialogue { background: linear-gradient(135deg, #F0FDF4, #DCFCE7); border: 2px solid #6EE7B7; border-radius: 14px; padding: 1.3rem 1.5rem; margin: 1rem 0; font-size: 0.93rem; line-height: 1.9; }
+  .dialogue strong { color: #065F46; }
+  .dialogue .speaker { font-weight: 800; color: var(--dark); font-style: normal; }
+
+  /* OPEN AREA */
+  .open-area { width: 100%; border: 2px solid #E2E8F0; border-radius: 12px; padding: 0.8rem 1rem; font-family: 'Nunito', sans-serif; font-size: 0.93rem; min-height: 88px; resize: vertical; outline: none; transition: border-color 0.2s; line-height: 1.6; }
+  .open-area:focus { border-color: var(--primary); }
+
+  /* SELF CHECK */
+  .self-check { background: linear-gradient(135deg, #F0FDF4, #DCFCE7); border: 2px solid var(--green); border-radius: 16px; padding: 1.5rem; margin-bottom: 2rem; }
+  .self-check h3 { font-family: 'Baloo 2', cursive; font-size: 1.2rem; font-weight: 800; color: #065F46; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+  .check-item { display: flex; align-items: center; justify-content: space-between; padding: 0.55rem 0; border-bottom: 1px solid rgba(34,197,94,0.2); gap: 1rem; flex-wrap: wrap; }
+  .check-item:last-child { border-bottom: none; }
+  .check-item p { font-size: 0.88rem; font-weight: 600; color: #065F46; }
+  .emoji-options { display: flex; gap: 0.45rem; }
+  .emoji-btn { font-size: 1.35rem; cursor: pointer; padding: 0.18rem 0.35rem; border-radius: 8px; transition: transform 0.15s, background 0.15s; border: 2px solid transparent; background: none; line-height: 1; }
+  .emoji-btn:hover { transform: scale(1.2); }
+  .emoji-btn.selected { background: rgba(34,197,94,0.15); border-color: var(--green); transform: scale(1.15); }
+
+  /* BANNER */
+  .autocorrect-banner { background: linear-gradient(135deg, #EDE9FE, #DDD6FE); border: 2px solid #8B5CF6; border-radius: 14px; padding: 1rem 1.4rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem; font-size: 0.9rem; font-weight: 600; color: #4C1D95; }
+  .autocorrect-banner .icon { font-size: 1.8rem; flex-shrink: 0; }
+
+  /* TOTAL SCORE */
+  .total-score-container { position: fixed; top: 1rem; right: 1rem; background: white; border: 3px solid var(--primary); border-radius: 16px; padding: 0.65rem 1.1rem; box-shadow: 0 6px 24px rgba(16,185,129,0.18); z-index: 100; text-align: center; min-width: 95px; }
+  .score-label { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .score-number { font-family: 'Baloo 2', cursive; font-size: 1.75rem; font-weight: 800; color: var(--primary); line-height: 1; }
+  @media(max-width:600px){ .total-score-container { top: auto; bottom: 1rem; right: 1rem; } .section { padding: 1.3rem; } .container { padding: 1.2rem 1rem 4rem; } }
+
+  /* CONGRATS */
+  .congrats { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border-radius: 20px; padding: 2.5rem; text-align: center; margin-bottom: 2rem; }
+  .congrats h2 { font-family: 'Baloo 2', cursive; font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; text-shadow: 2px 2px 0 rgba(0,0,0,0.15); }
+  .congrats p { font-size: 1.05rem; opacity: 0.92; font-weight: 600; }
+  .next-badge { display: inline-block; background: rgba(255,255,255,0.22); border: 2px solid rgba(255,255,255,0.45); color: white; padding: 0.55rem 1.4rem; border-radius: 999px; font-weight: 800; font-size: 1rem; margin-top: 1rem; }
+
+  hr.divider { border: none; border-top: 2px solid #E2E8F0; margin: 1.5rem 0; }
+
+  @keyframes popIn { 0%{transform:scale(0.8);opacity:0} 80%{transform:scale(1.05)} 100%{transform:scale(1);opacity:1} }
+  .stagger-in > * { opacity: 0; animation: popIn 0.4s ease forwards; }
+  .stagger-in > *:nth-child(1){animation-delay:0.07s} .stagger-in > *:nth-child(2){animation-delay:0.14s}
+  .stagger-in > *:nth-child(3){animation-delay:0.21s} .stagger-in > *:nth-child(4){animation-delay:0.28s}
+  .stagger-in > *:nth-child(5){animation-delay:0.35s} .stagger-in > *:nth-child(6){animation-delay:0.42s}
+  .stagger-in > *:nth-child(7){animation-delay:0.49s} .stagger-in > *:nth-child(8){animation-delay:0.56s}
+  .stagger-in > *:nth-child(9){animation-delay:0.63s} .stagger-in > *:nth-child(10){animation-delay:0.7s}
+  .stagger-in > *:nth-child(11){animation-delay:0.77s} .stagger-in > *:nth-child(12){animation-delay:0.84s}
+</style>
+</head>
+<body>
+
+<div class="total-score-container">
+  <div class="score-label">Puntuación</div>
+  <div class="score-number" id="totalScore">0%</div>
+</div>
+
+<div class="header">
+  <div class="header-badge">Cuadernillo 11 · Nivel A1</div>
+  <h1>🩺 EL CUERPO Y LA SALUD 💊</h1>
+  <p>Español para Extranjeros - The Body &amp; Health</p>
+  <div class="student-info">
+    <div class="info-field"><span>Nombre:</span><input type="text" placeholder="Tu nombre aquí"></div>
+    <div class="info-field"><span>País:</span><input type="text" placeholder="Tu país"></div>
+    <div class="info-field"><span>Fecha:</span><input type="text" placeholder="dd/mm/aaaa"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="autocorrect-banner">
+    <span class="icon">🤖</span>
+    <div><strong>¡Cuadernillo autocorregible! / Auto-corrected workbook!</strong><br>
+    Escribe tu respuesta y pulsa <em>Comprobar</em>. ✅ verde = correcto · ❌ rojo = incorrecto (con la solución).</div>
+  </div>
+
+  <div class="tips-grid stagger-in">
+    <div class="tip-card">
+      <h3>💡 Cómo usar este cuadernillo</h3>
+      <ul>
+        <li>Repasa los cuadernillos anteriores si es necesario</li>
+        <li>Aprende las partes del cuerpo en voz alta</li>
+        <li>Practica los diálogos con el médico</li>
+        <li>Pulsa "Comprobar" para autocorregirte</li>
+        <li>Pregunta al profesor si necesitas ayuda</li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h3>🎯 Objetivos de aprendizaje</h3>
+      <ul>
+        <li>Nombrar las partes del cuerpo</li>
+        <li>Usar el verbo DOLER (to hurt/ache)</li>
+        <li>Describir síntomas y enfermedades</li>
+        <li>Hablar con el médico / en la farmacia</li>
+        <li>Usar TENER + sustantivo (tener fiebre)</li>
+        <li>Dar y entender consejos de salud</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ======== SECTION 1 ======== -->
+  <div class="section">
+    <div class="section-title">🧍 11.1 Las partes del cuerpo</div>
+    <div class="section-subtitle">Parts of the body / El cuerpo humano</div>
+
+    <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1rem;font-weight:600;">Learn the vocabulary / Aprende el vocabulario:</p>
+
+    <div class="vocab-grid stagger-in">
+      <div class="vocab-card"><span class="emoji">🧠</span><div class="word">la cabeza</div><div class="translation">head</div></div>
+      <div class="vocab-card"><span class="emoji">👁️</span><div class="word">los ojos</div><div class="translation">eyes</div></div>
+      <div class="vocab-card"><span class="emoji">👂</span><div class="word">las orejas</div><div class="translation">ears</div></div>
+      <div class="vocab-card"><span class="emoji">👃</span><div class="word">la nariz</div><div class="translation">nose</div></div>
+      <div class="vocab-card"><span class="emoji">👄</span><div class="word">la boca</div><div class="translation">mouth</div></div>
+      <div class="vocab-card"><span class="emoji">🦷</span><div class="word">los dientes</div><div class="translation">teeth</div></div>
+      <div class="vocab-card"><span class="emoji">🫁</span><div class="word">el cuello</div><div class="translation">neck / throat</div></div>
+      <div class="vocab-card"><span class="emoji">💪</span><div class="word">el brazo</div><div class="translation">arm</div></div>
+      <div class="vocab-card"><span class="emoji">✋</span><div class="word">la mano</div><div class="translation">hand</div></div>
+      <div class="vocab-card"><span class="emoji">🫀</span><div class="word">el pecho</div><div class="translation">chest</div></div>
+      <div class="vocab-card"><span class="emoji">🫃</span><div class="word">el estómago</div><div class="translation">stomach</div></div>
+      <div class="vocab-card"><span class="emoji">🦵</span><div class="word">la pierna</div><div class="translation">leg</div></div>
+      <div class="vocab-card"><span class="emoji">🦶</span><div class="word">el pie</div><div class="translation">foot</div></div>
+      <div class="vocab-card"><span class="emoji">🔙</span><div class="word">la espalda</div><div class="translation">back</div></div>
+      <div class="vocab-card"><span class="emoji">🦴</span><div class="word">la rodilla</div><div class="translation">knee</div></div>
+      <div class="vocab-card"><span class="emoji">🩸</span><div class="word">la garganta</div><div class="translation">throat</div></div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- EX A: MATCH -->
+    <div class="exercise-label"><div class="badge">A</div> Relaciona la parte del cuerpo con su descripción / Match body part to description</div>
+    <p style="font-size:0.83rem;color:var(--muted);margin-bottom:1rem;font-weight:600;">Haz clic en la parte del cuerpo y luego en su descripción / Click a body part then its description</p>
+
+    <div class="match-container">
+      <div class="match-column">
+        <h5>Parte del cuerpo</h5>
+        <div class="match-item" data-group="m1" data-id="ojos" onclick="handleMatch(this)">👁️ los ojos</div>
+        <div class="match-item" data-group="m1" data-id="manos" onclick="handleMatch(this)">✋ las manos</div>
+        <div class="match-item" data-group="m1" data-id="piernas" onclick="handleMatch(this)">🦵 las piernas</div>
+        <div class="match-item" data-group="m1" data-id="nariz" onclick="handleMatch(this)">👃 la nariz</div>
+      </div>
+      <div class="match-column">
+        <h5>Función / Use</h5>
+        <div class="match-item" data-group="m1" data-pair="nariz" onclick="handleMatch(this)">Para oler y respirar</div>
+        <div class="match-item" data-group="m1" data-pair="ojos" onclick="handleMatch(this)">Para ver y leer</div>
+        <div class="match-item" data-group="m1" data-pair="manos" onclick="handleMatch(this)">Para escribir y tocar</div>
+        <div class="match-item" data-group="m1" data-pair="piernas" onclick="handleMatch(this)">Para caminar y correr</div>
+      </div>
+    </div>
+    <div id="m1-score" class="score-display"></div>
+
+    <hr class="divider">
+
+    <!-- EX B: FILL BODY -->
+    <div class="exercise-label"><div class="badge">B</div> Completa con la parte del cuerpo correcta / Complete with the correct body part</div>
+    <p style="font-size:0.83rem;color:var(--muted);margin-bottom:1rem;font-style:italic;font-weight:600;">Banco de palabras: cabeza · estómago · espalda · garganta · pie · dientes</p>
+
+    <div id="ex1b">
+      <div class="exercise-line">
+        <div class="exercise-num">1</div>
+        <span class="exercise-text">Uso el cepillo para limpiar los </span>
+        <input class="answer-input" data-answer="dientes" placeholder="..." style="width:110px;">
+        <span class="exercise-text">. 🦷</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">2</div>
+        <span class="exercise-text">Cuando corro mucho me duele el </span>
+        <input class="answer-input" data-answer="pie" placeholder="..." style="width:90px;">
+        <span class="exercise-text">. 🦶</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">3</div>
+        <span class="exercise-text">Tengo dolor de </span>
+        <input class="answer-input" data-answer="cabeza" placeholder="..." style="width:110px;">
+        <span class="exercise-text"> cuando estoy estresado/a. 🧠</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">4</div>
+        <span class="exercise-text">Cuando como demasiado me duele el </span>
+        <input class="answer-input" data-answer="estómago" placeholder="..." style="width:130px;">
+        <span class="exercise-text">. 🫃</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">5</div>
+        <span class="exercise-text">Cuando tengo catarro me duele la </span>
+        <input class="answer-input" data-answer="garganta" placeholder="..." style="width:120px;">
+        <span class="exercise-text">. 🫁</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">6</div>
+        <span class="exercise-text">Sentarse mal en la silla causa dolor de </span>
+        <input class="answer-input" data-answer="espalda" placeholder="..." style="width:110px;">
+        <span class="exercise-text">. 🔙</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkFillIn('ex1b')">✅ Comprobar respuestas</button>
+    <div id="ex1b-score" class="score-display"></div>
+  </div>
+
+  <!-- ======== SECTION 2 ======== -->
+  <div class="section">
+    <div class="section-title">😣 11.2 Verbo DOLER (To hurt/ache)</div>
+    <div class="section-subtitle">Expressing pain / Expresar dolor</div>
+
+    <div class="grammar-box">
+      <h4>📝 DOLER — funciona como GUSTAR (o→ue stem-change)</h4>
+      <table>
+        <thead><tr><th>Pronombre indirecto</th><th>DOLER</th><th>Ejemplo</th><th>English</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Me</strong> (yo)</td><td>duele / duelen</td><td>Me <strong>duele</strong> la cabeza.</td><td>My head hurts.</td></tr>
+          <tr><td><strong>Te</strong> (tú)</td><td>duele / duelen</td><td>¿Te <strong>duelen</strong> los pies?</td><td>Do your feet hurt?</td></tr>
+          <tr><td><strong>Le</strong> (él/ella/Ud.)</td><td>duele / duelen</td><td>Le <strong>duele</strong> el estómago.</td><td>His/her stomach hurts.</td></tr>
+          <tr><td><strong>Nos</strong> (nosotros)</td><td>duele / duelen</td><td>Nos <strong>duelen</strong> las piernas.</td><td>Our legs hurt.</td></tr>
+          <tr><td><strong>Os</strong> (vosotros)</td><td>duele / duelen</td><td>¿Os <strong>duele</strong> la espalda?</td><td>Does your back hurt?</td></tr>
+          <tr><td><strong>Les</strong> (ellos/Uds.)</td><td>duele / duelen</td><td>Les <strong>duelen</strong> los ojos.</td><td>Their eyes hurt.</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.84rem;color:#5B21B6;font-weight:700;">💡 Use <strong>DUELE</strong> with singular · Use <strong>DUELEN</strong> with plural<br>
+      ➕ Also: <em>Tengo <strong>dolor de</strong> cabeza/garganta/espalda...</em> (I have a headache/sore throat/backache)</p>
+    </div>
+
+    <!-- EX C: MC DUELE/DUELEN -->
+    <div class="exercise-label"><div class="badge">C</div> ¿Duele o duelen? / Does it hurt or do they hurt?</div>
+    <div id="ex2c">
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">1</div>
+          <span class="exercise-text">Me ________ la espalda. 🔙</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex2c')">duele</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex2c')">duelen</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">2</div>
+          <span class="exercise-text">¿Te ________ los ojos? 👁️</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex2c')">duele</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex2c')">duelen</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">3</div>
+          <span class="exercise-text">Le ________ la garganta. 🫁</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex2c')">duele</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex2c')">duelen</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">4</div>
+          <span class="exercise-text">Nos ________ los pies después de caminar. 🦶</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex2c')">duele</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex2c')">duelen</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">5</div>
+          <span class="exercise-text">¿Te ________ el estómago? 🫃</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex2c')">duele</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex2c')">duelen</button>
+        </div>
+      </div>
+    </div>
+    <div id="ex2c-score" class="score-display"></div>
+
+    <hr class="divider">
+
+    <!-- EX D: FILL DOLER -->
+    <div class="exercise-label"><div class="badge">D</div> Completa con la forma correcta de DOLER / Complete with the correct form of DOLER</div>
+    <div id="ex2d">
+      <div class="exercise-line">
+        <div class="exercise-num">1</div>
+        <span class="exercise-text">A Carlos le </span>
+        <input class="answer-input" data-answer="duele" placeholder="..." style="width:100px;">
+        <span class="exercise-text"> la rodilla. 🦴</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">2</div>
+        <span class="exercise-text">A mí me </span>
+        <input class="answer-input" data-answer="duelen" placeholder="..." style="width:100px;">
+        <span class="exercise-text"> los brazos. 💪</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">3</div>
+        <span class="exercise-text">¿A ti te </span>
+        <input class="answer-input" data-answer="duele" placeholder="..." style="width:100px;">
+        <span class="exercise-text"> la cabeza? 🧠</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">4</div>
+        <span class="exercise-text">A ellos les </span>
+        <input class="answer-input" data-answer="duelen" placeholder="..." style="width:100px;">
+        <span class="exercise-text"> los dientes. 🦷</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">5</div>
+        <span class="exercise-text">A nosotros nos </span>
+        <input class="answer-input" data-answer="duele" placeholder="..." style="width:100px;">
+        <span class="exercise-text"> el cuello. 🫁</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkFillIn('ex2d')">✅ Comprobar respuestas</button>
+    <div id="ex2d-score" class="score-display"></div>
+  </div>
+
+  <!-- ======== SECTION 3 ======== -->
+  <div class="section">
+    <div class="section-title">🤒 11.3 Síntomas y enfermedades</div>
+    <div class="section-subtitle">Symptoms and illnesses / Vocabulario médico esencial</div>
+
+    <div class="grammar-box">
+      <h4>📝 TENER + sustantivo — Expresar síntomas</h4>
+      <table>
+        <thead><tr><th>Español</th><th>English</th><th>Emoji</th></tr></thead>
+        <tbody>
+          <tr><td>tener fiebre</td><td>to have a fever</td><td>🌡️</td></tr>
+          <tr><td>tener tos</td><td>to have a cough</td><td>😷</td></tr>
+          <tr><td>tener catarro / resfriado</td><td>to have a cold</td><td>🤧</td></tr>
+          <tr><td>tener náuseas</td><td>to feel nauseous</td><td>🤢</td></tr>
+          <tr><td>tener mareo</td><td>to feel dizzy</td><td>😵</td></tr>
+          <tr><td>tener alergia</td><td>to have an allergy</td><td>🌸</td></tr>
+          <tr><td>estar cansado/a</td><td>to be tired</td><td>😴</td></tr>
+          <tr><td>estar resfriado/a</td><td>to have a cold</td><td>🤧</td></tr>
+          <tr><td>estar mareado/a</td><td>to be dizzy/nauseous</td><td>😵</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.84rem;color:#5B21B6;font-weight:700;margin-top:0.5rem;">💡 <strong>TENER</strong> + noun (fiebre, tos, catarro...)<br>💡 <strong>ESTAR</strong> + adjective (cansado/a, resfriado/a, mareado/a...)</p>
+    </div>
+
+    <!-- EX E: MC TENER/ESTAR -->
+    <div class="exercise-label"><div class="badge">E</div> ¿TENER o ESTAR? / Which verb is correct?</div>
+    <div id="ex3e">
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">1</div>
+          <span class="exercise-text">Ana ________ fiebre. (38.5°C) 🌡️</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex3e')">tiene</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex3e')">está</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">2</div>
+          <span class="exercise-text">Yo ________ muy cansado después del trabajo. 😴</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex3e')">tengo</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex3e')">estoy</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">3</div>
+          <span class="exercise-text">Mi hermano ________ tos desde ayer. 😷</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex3e')">tiene</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex3e')">está</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">4</div>
+          <span class="exercise-text">Nosotros ________ resfriados esta semana. 🤧</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex3e')">tenemos</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex3e')">estamos</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">5</div>
+          <span class="exercise-text">¿Tú ________ náuseas? 🤢</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex3e')">tienes</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex3e')">estás</button>
+        </div>
+      </div>
+    </div>
+    <div id="ex3e-score" class="score-display"></div>
+
+    <hr class="divider">
+
+    <!-- EX F: FILL SYMPTOMS -->
+    <div class="exercise-label"><div class="badge">F</div> Completa con el síntoma correcto / Complete with the correct symptom</div>
+    <p style="font-size:0.83rem;color:var(--muted);margin-bottom:1rem;font-style:italic;font-weight:600;">Banco de palabras: fiebre · tos · catarro · náuseas · alergia · mareo</p>
+    <div id="ex3f">
+      <div class="exercise-line">
+        <div class="exercise-num">1</div>
+        <span class="exercise-text">En primavera tengo </span>
+        <input class="answer-input" data-answer="alergia" placeholder="..." style="width:110px;">
+        <span class="exercise-text"> al polen. 🌸</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">2</div>
+        <span class="exercise-text">El termómetro marca 39°C. Tengo </span>
+        <input class="answer-input" data-answer="fiebre" placeholder="..." style="width:100px;">
+        <span class="exercise-text">. 🌡️</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">3</div>
+        <span class="exercise-text">No puedo dejar de toser. Tengo mucha </span>
+        <input class="answer-input" data-answer="tos" placeholder="..." style="width:90px;">
+        <span class="exercise-text">. 😷</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">4</div>
+        <span class="exercise-text">El barco se mueve mucho. Tengo </span>
+        <input class="answer-input" data-answer="mareo" placeholder="..." style="width:100px;">
+        <span class="exercise-text">. 😵</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">5</div>
+        <span class="exercise-text">Me duele la nariz y estornudo mucho. Tengo un </span>
+        <input class="answer-input" data-answer="catarro" placeholder="..." style="width:110px;">
+        <span class="exercise-text">. 🤧</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">6</div>
+        <span class="exercise-text">Comí demasiado y ahora tengo </span>
+        <input class="answer-input" data-answer="náuseas" placeholder="..." style="width:110px;">
+        <span class="exercise-text">. 🤢</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkFillIn('ex3f')">✅ Comprobar respuestas</button>
+    <div id="ex3f-score" class="score-display"></div>
+  </div>
+
+  <!-- ======== SECTION 4 ======== -->
+  <div class="section">
+    <div class="section-title">💊 11.4 En la consulta del médico</div>
+    <div class="section-subtitle">At the doctor's / Vocabulario y frases esenciales</div>
+
+    <div class="info-box">
+      <strong>🏥 Frases útiles — En la consulta / At the doctor's:</strong><br><br>
+      <strong>Médico/a (Doctor):</strong> ¿Qué le pasa? · ¿Dónde le duele? · ¿Desde cuándo? · ¿Tiene alergia a algún medicamento? · Abra la boca. · Respire hondo. · Le receto...<br><br>
+      <strong>Paciente (Patient):</strong> Me duele... · Tengo fiebre/tos/catarro... · Estoy mareado/a. · Desde ayer/hace tres días. · No puedo dormir. · ¿Es grave? · ¿Qué debo tomar?
+    </div>
+
+    <div class="dialogue">
+      <strong>En la consulta médica</strong><br><br>
+      <span class="speaker">Médico:</span> Buenos días. Siéntese, por favor. ¿Qué le pasa?<br>
+      <span class="speaker">Paciente:</span> Buenos días, doctor. Me encuentro muy mal. Me duele la garganta y tengo mucha tos.<br>
+      <span class="speaker">Médico:</span> ¿Tiene fiebre?<br>
+      <span class="speaker">Paciente:</span> Sí, esta mañana tenía 38,5 grados.<br>
+      <span class="speaker">Médico:</span> ¿Desde cuándo tiene estos síntomas?<br>
+      <span class="speaker">Paciente:</span> Desde hace tres días. También me duele la cabeza y estoy muy cansado.<br>
+      <span class="speaker">Médico:</span> Abra la boca, por favor. Diga "aaa"... Sí, tiene la garganta muy roja. ¿Es alérgico a algún medicamento?<br>
+      <span class="speaker">Paciente:</span> No, no tengo ninguna alergia.<br>
+      <span class="speaker">Médico:</span> Tiene usted anginas. Le receto un antibiótico. Debe tomarlo cada ocho horas durante diez días. Y descanse mucho.<br>
+      <span class="speaker">Paciente:</span> ¿Puedo ir a trabajar mañana?<br>
+      <span class="speaker">Médico:</span> No, debe quedarse en casa dos días. Le doy una baja médica.<br>
+      <span class="speaker">Paciente:</span> Muchas gracias, doctor.<br>
+      <span class="speaker">Médico:</span> ¡Que se mejore pronto!
+    </div>
+
+    <!-- EX G: COMPREHENSION MC -->
+    <div class="exercise-label"><div class="badge">G</div> Preguntas de comprensión / Comprehension questions</div>
+    <div id="ex4g">
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">1</div>
+          <span class="exercise-text">¿Cuántos síntomas tiene el paciente?</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex4g')">uno</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex4g')">dos</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex4g')">cuatro</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex4g')">seis</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">2</div>
+          <span class="exercise-text">¿Qué temperatura tiene el paciente?</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex4g')">37 grados</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex4g')">38,5 grados</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex4g')">40 grados</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex4g')">36,5 grados</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">3</div>
+          <span class="exercise-text">¿Qué diagnóstico da el médico?</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex4g')">un catarro</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex4g')">gripe</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex4g')">anginas</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex4g')">alergia</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">4</div>
+          <span class="exercise-text">¿Cada cuánto tiempo debe tomar el antibiótico?</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex4g')">cada 4 horas</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex4g')">cada 6 horas</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex4g')">cada 8 horas</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex4g')">cada 12 horas</button>
+        </div>
+      </div>
+      <div class="exercise-line" style="flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div class="exercise-num">5</div>
+          <span class="exercise-text">¿Cuántos días debe quedarse en casa el paciente?</span>
+        </div>
+        <div class="mc-options">
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex4g')">un día</button>
+          <button class="mc-option" data-correct="true" onclick="checkMC(this,'ex4g')">dos días</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex4g')">tres días</button>
+          <button class="mc-option" data-correct="false" onclick="checkMC(this,'ex4g')">diez días</button>
+        </div>
+      </div>
+    </div>
+    <div id="ex4g-score" class="score-display"></div>
+  </div>
+
+  <!-- ======== SECTION 5 ======== -->
+  <div class="section">
+    <div class="section-title">🏥 11.5 Consejos de salud</div>
+    <div class="section-subtitle">Health advice / DEBER + infinitivo · Imperativo</div>
+
+    <div class="grammar-box">
+      <h4>📝 DEBER + infinitivo — dar consejos / giving advice</h4>
+      <table>
+        <thead><tr><th>Español</th><th>English</th></tr></thead>
+        <tbody>
+          <tr><td>Debe / Debes <strong>descansar</strong>.</td><td>You must rest.</td></tr>
+          <tr><td>Debe / Debes <strong>tomar</strong> el medicamento.</td><td>You must take the medicine.</td></tr>
+          <tr><td>Debe / Debes <strong>beber</strong> mucha agua.</td><td>You must drink lots of water.</td></tr>
+          <tr><td>No debe / debes <strong>trabajar</strong>.</td><td>You must not work.</td></tr>
+          <tr><td>Debe / Debes <strong>ir</strong> al médico.</td><td>You must go to the doctor.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- EX H: MATCH ADVICE -->
+    <div class="exercise-label"><div class="badge">H</div> Relaciona el síntoma con el consejo / Match symptom to advice</div>
+    <div class="match-container">
+      <div class="match-column">
+        <h5>Síntoma</h5>
+        <div class="match-item" data-group="m2" data-id="fiebre" onclick="handleMatch(this)">🌡️ Tiene fiebre.</div>
+        <div class="match-item" data-group="m2" data-id="tos" onclick="handleMatch(this)">😷 Tiene tos.</div>
+        <div class="match-item" data-group="m2" data-id="cansado" onclick="handleMatch(this)">😴 Está muy cansado.</div>
+        <div class="match-item" data-group="m2" data-id="nauseas" onclick="handleMatch(this)">🤢 Tiene náuseas.</div>
+      </div>
+      <div class="match-column">
+        <h5>Consejo</h5>
+        <div class="match-item" data-group="m2" data-pair="cansado" onclick="handleMatch(this)">Debe dormir más.</div>
+        <div class="match-item" data-group="m2" data-pair="fiebre" onclick="handleMatch(this)">Debe tomar ibuprofeno y beber agua.</div>
+        <div class="match-item" data-group="m2" data-pair="nauseas" onclick="handleMatch(this)">No debe comer nada pesado.</div>
+        <div class="match-item" data-group="m2" data-pair="tos" onclick="handleMatch(this)">Debe tomar jarabe para la tos.</div>
+      </div>
+    </div>
+    <div id="m2-score" class="score-display"></div>
+
+    <hr class="divider">
+
+    <!-- EX I: FILL DEBER -->
+    <div class="exercise-label"><div class="badge">I</div> Completa con DEBER + infinitivo / Complete with DEBER + infinitive</div>
+    <p style="font-size:0.83rem;color:var(--muted);margin-bottom:1rem;font-style:italic;font-weight:600;">Banco de palabras: descansar · beber · ir · tomar · comer · hacer</p>
+    <div id="ex5i">
+      <div class="exercise-line">
+        <div class="exercise-num">1</div>
+        <span class="exercise-text">Si tienes fiebre, debes </span>
+        <input class="answer-input" data-answer="descansar" placeholder="..." style="width:130px;">
+        <span class="exercise-text"> en casa. 🛏️</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">2</div>
+        <span class="exercise-text">Cuando tienes tos, debes </span>
+        <input class="answer-input" data-answer="tomar" placeholder="..." style="width:100px;">
+        <span class="exercise-text"> jarabe. 💊</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">3</div>
+        <span class="exercise-text">Si te duele mucho la cabeza, debes </span>
+        <input class="answer-input" data-answer="ir" placeholder="..." style="width:80px;">
+        <span class="exercise-text"> al médico. 🏥</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">4</div>
+        <span class="exercise-text">Para estar sano, debes </span>
+        <input class="answer-input" data-answer="hacer" placeholder="..." style="width:100px;">
+        <span class="exercise-text"> ejercicio. 🏃</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">5</div>
+        <span class="exercise-text">Cuando tienes catarro, debes </span>
+        <input class="answer-input" data-answer="beber" placeholder="..." style="width:100px;">
+        <span class="exercise-text"> mucho líquido. 💧</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">6</div>
+        <span class="exercise-text">Si tienes náuseas, no debes </span>
+        <input class="answer-input" data-answer="comer" placeholder="..." style="width:100px;">
+        <span class="exercise-text"> mucho. 🍽️</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkFillIn('ex5i')">✅ Comprobar respuestas</button>
+    <div id="ex5i-score" class="score-display"></div>
+  </div>
+
+  <!-- ======== SECTION 6 ======== -->
+  <div class="section">
+    <div class="section-title">✍️ 11.6 Práctica final</div>
+    <div class="section-subtitle">Final practice / Traducción y producción escrita</div>
+
+    <!-- EX J: TRANSLATE -->
+    <div class="exercise-label"><div class="badge">J</div> Traduce al español / Translate to Spanish</div>
+    <div id="ex6j">
+      <div class="exercise-line">
+        <div class="exercise-num">1</div>
+        <span class="exercise-text">My stomach hurts. → Me </span>
+        <input class="answer-input" data-answer="duele el estómago" placeholder="..." style="width:200px;">
+        <span class="exercise-text">.</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">2</div>
+        <span class="exercise-text">She has a fever. → Ella </span>
+        <input class="answer-input" data-answer="tiene fiebre" placeholder="..." style="width:160px;">
+        <span class="exercise-text">.</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">3</div>
+        <span class="exercise-text">Do your legs hurt? → ¿Te </span>
+        <input class="answer-input" data-answer="duelen las piernas" placeholder="..." style="width:210px;">
+        <span class="exercise-text">?</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">4</div>
+        <span class="exercise-text">You must rest. → </span>
+        <input class="answer-input" data-answer="Debes descansar" placeholder="..." style="width:200px;">
+        <span class="exercise-text">.</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+      <div class="exercise-line">
+        <div class="exercise-num">5</div>
+        <span class="exercise-text">I have a cold. → </span>
+        <input class="answer-input" data-answer="Tengo catarro" placeholder="..." style="width:180px;">
+        <span class="exercise-text">. 🤧</span>
+        <span class="feedback-icon">❓</span><span class="hint-text"></span>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkFillIn('ex6j')">✅ Comprobar respuestas</button>
+    <div id="ex6j-score" class="score-display"></div>
+
+    <hr class="divider">
+
+    <!-- EX K: DIALOGUE WRITING -->
+    <div class="exercise-label"><div class="badge">K</div> Escribe un diálogo en la farmacia / Write a dialogue at the pharmacy</div>
+    <p style="font-size:0.83rem;color:var(--muted);margin-bottom:0.8rem;font-weight:600;font-style:italic;">You have a headache and a sore throat. Ask the pharmacist for help. Include: greeting, symptoms, asking for medicine, price.<br>Tienes dolor de cabeza y de garganta. Pide ayuda al farmacéutico. Incluye: saludo, síntomas, pedir medicamento, precio.</p>
+    <textarea class="open-area" placeholder="Escribe tu diálogo aquí...
+Farmacéutico/a: Buenos días, ¿en qué le puedo ayudar?
+Cliente/a: Buenos días. Me duele..."></textarea>
+
+    <hr class="divider">
+
+    <!-- EX L: WRITE ABOUT HEALTH -->
+    <div class="exercise-label"><div class="badge">L</div> Escribe sobre tu salud / Write about your health</div>
+    <p style="font-size:0.83rem;color:var(--muted);margin-bottom:0.8rem;font-weight:600;font-style:italic;">Write 40-50 words. Include: what you do to stay healthy, what you eat, how much you sleep, if you exercise.<br>Escribe 40-50 palabras sobre qué haces para estar sano/a: comida, sueño, deporte, hábitos.</p>
+    <textarea class="open-area" placeholder="Para estar sano/a, yo siempre..."></textarea>
+  </div>
+
+  <!-- SELF-CHECK -->
+  <div class="self-check">
+    <h3>✅ Autoevaluación / Self-check</h3>
+    <p style="font-size:0.84rem;color:#065F46;margin-bottom:1rem;font-weight:600;">Haz clic en el emoji que representa tu nivel / Click the emoji that represents your level:</p>
+    <div class="check-item">
+      <p>Puedo nombrar las partes del cuerpo / I can name body parts</p>
+      <div class="emoji-options">
+        <button class="emoji-btn" onclick="selectEmoji(this)">😀</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">🙂</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">😐</button>
+      </div>
+    </div>
+    <div class="check-item">
+      <p>Puedo usar el verbo DOLER / I can use the verb DOLER</p>
+      <div class="emoji-options">
+        <button class="emoji-btn" onclick="selectEmoji(this)">😀</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">🙂</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">😐</button>
+      </div>
+    </div>
+    <div class="check-item">
+      <p>Puedo describir síntomas / I can describe symptoms</p>
+      <div class="emoji-options">
+        <button class="emoji-btn" onclick="selectEmoji(this)">😀</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">🙂</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">😐</button>
+      </div>
+    </div>
+    <div class="check-item">
+      <p>Puedo hablar con el médico / I can talk to a doctor</p>
+      <div class="emoji-options">
+        <button class="emoji-btn" onclick="selectEmoji(this)">😀</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">🙂</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">😐</button>
+      </div>
+    </div>
+    <div class="check-item">
+      <p>Puedo dar y entender consejos de salud / I can give and understand health advice</p>
+      <div class="emoji-options">
+        <button class="emoji-btn" onclick="selectEmoji(this)">😀</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">🙂</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">😐</button>
+      </div>
+    </div>
+    <div class="check-item">
+      <p>Puedo usar TENER y ESTAR para síntomas / I can use TENER and ESTAR for symptoms</p>
+      <div class="emoji-options">
+        <button class="emoji-btn" onclick="selectEmoji(this)">😀</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">🙂</button>
+        <button class="emoji-btn" onclick="selectEmoji(this)">😐</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="congrats">
+    <h2>🎉 ¡Excelente trabajo! / Excellent work!</h2>
+    <p>Has completado el Cuadernillo 11 / You have completed Cuadernillo 11!</p>
+    <div class="next-badge">🌦️ Cuadernillo 12 → El tiempo y las estaciones / Weather &amp; Seasons</div>
+  </div>
+
+</div>
+
+<script>
+// ===================== MATCH =====================
+let matchState = {};
+function handleMatch(item) {
+  const group = item.dataset.group;
+  const id = item.dataset.id;
+  const pair = item.dataset.pair;
+  if (item.classList.contains('matched-correct')) return;
+  if (!matchState[group]) matchState[group] = { selected: null, rightSelected: null, score: 0, total: 4 };
+  const state = matchState[group];
+  const isLeft = id !== undefined && pair === undefined;
+  if (isLeft) {
+    if (state.selected) state.selected.el.classList.remove('selected');
+    item.classList.add('selected');
+    state.selected = { el: item, id, side: 'left' };
+    if (state.rightSelected) tryMatch(group);
+  } else {
+    if (state.rightSelected) state.rightSelected.el.classList.remove('selected');
+    item.classList.add('selected');
+    state.rightSelected = { el: item, pair, side: 'right' };
+    if (state.selected) tryMatch(group);
+  }
+}
+function tryMatch(group) {
+  const state = matchState[group];
+  const left = state.selected, right = state.rightSelected;
+  if (!left || !right) return;
+  if (left.id === right.pair) {
+    left.el.classList.remove('selected'); right.el.classList.remove('selected');
+    left.el.classList.add('matched-correct'); right.el.classList.add('matched-correct');
+    left.el.innerHTML += ' ✅'; right.el.innerHTML += ' ✅';
+    state.score++;
+    updateTotalScore();
+  } else {
+    left.el.classList.remove('selected'); right.el.classList.remove('selected');
+    left.el.classList.add('matched-wrong'); right.el.classList.add('matched-wrong');
+    setTimeout(() => { left.el.classList.remove('matched-wrong'); right.el.classList.remove('matched-wrong'); }, 800);
+  }
+  state.selected = null; state.rightSelected = null;
+  const scoreEl = document.getElementById(group + '-score');
+  if (scoreEl && state.score === state.total) {
+    scoreEl.innerHTML = '🎉 ¡Perfecto! ' + state.score + '/' + state.total;
+    scoreEl.classList.add('visible');
+  }
+}
+
+// ===================== FILL-IN =====================
+function normalizeAnswer(str) {
+  return str.trim().toLowerCase()
+    .replace(/á/g,'a').replace(/é/g,'e').replace(/í/g,'i').replace(/ó/g,'o').replace(/ú/g,'u')
+    .replace(/ü/g,'u').replace(/ñ/g,'n');
+}
+function checkFillIn(sectionId) {
+  const section = document.getElementById(sectionId);
+  const inputs = section.querySelectorAll('.answer-input');
+  let correct = 0;
+  inputs.forEach(input => {
+    const userAnswer = normalizeAnswer(input.value);
+    const correctAnswer = normalizeAnswer(input.dataset.answer);
+    const line = input.closest('.exercise-line');
+    const feedbackIcon = line.querySelector('.feedback-icon');
+    const hintText = line.querySelector('.hint-text');
+    input.classList.remove('correct','wrong');
+    feedbackIcon.classList.remove('visible'); hintText.classList.remove('visible');
+    if (userAnswer === correctAnswer) {
+      input.classList.add('correct'); feedbackIcon.textContent = '✅'; feedbackIcon.classList.add('visible'); correct++;
+    } else if (userAnswer !== '') {
+      input.classList.add('wrong'); feedbackIcon.textContent = '❌'; feedbackIcon.classList.add('visible');
+      hintText.textContent = '→ ' + input.dataset.answer; hintText.classList.add('visible');
+    } else { feedbackIcon.textContent = '❓'; feedbackIcon.classList.add('visible'); }
+  });
+  const filledCount = Array.from(inputs).filter(i => i.value.trim() !== '').length;
+  if (filledCount > 0) {
+    const scoreEl = document.getElementById(sectionId + '-score');
+    const pct = Math.round((correct / inputs.length) * 100);
+    const emoji = pct === 100 ? '🎉' : pct >= 70 ? '👍' : '💪';
+    scoreEl.innerHTML = emoji + ' ' + correct + '/' + inputs.length + ' correctas (' + pct + '%)';
+    scoreEl.classList.add('visible');
+    updateTotalScore();
+  }
+}
+
+// ===================== MC =====================
+const mcScores = {};
+function checkMC(btn, sectionId) {
+  const parent = btn.closest('.exercise-line');
+  const buttons = parent.querySelectorAll('.mc-option');
+  if (!mcScores[sectionId]) mcScores[sectionId] = { correct: 0, total: 0, answered: new Set() };
+  const questionId = Array.from(parent.parentElement.querySelectorAll('.exercise-line')).indexOf(parent);
+  if (mcScores[sectionId].answered.has(questionId)) return;
+  mcScores[sectionId].answered.add(questionId);
+  mcScores[sectionId].total++;
+  const isCorrect = btn.dataset.correct === 'true';
+  if (isCorrect) { btn.classList.add('correct'); mcScores[sectionId].correct++; }
+  else { btn.classList.add('wrong'); buttons.forEach(b => { if (b.dataset.correct === 'true') b.classList.add('reveal-correct'); }); }
+  buttons.forEach(b => { b.style.pointerEvents = 'none'; });
+  const scoreEl = document.getElementById(sectionId + '-score');
+  const s = mcScores[sectionId];
+  const pct = Math.round((s.correct / s.total) * 100);
+  const emoji = pct === 100 ? '🎉' : pct >= 70 ? '👍' : '💪';
+  scoreEl.innerHTML = emoji + ' ' + s.correct + '/' + s.total + ' correctas (' + pct + '%)';
+  scoreEl.classList.add('visible');
+  updateTotalScore();
+}
+
+// ===================== TOTAL SCORE =====================
+function updateTotalScore() {
+  let totalCorrect = 0, totalPossible = 0;
+  ['ex1b','ex2d','ex3f','ex5i','ex6j'].forEach(id => {
+    const s = document.getElementById(id);
+    if (s) s.querySelectorAll('.answer-input').forEach(input => {
+      if (input.value.trim() !== '') { totalPossible++; if (input.classList.contains('correct')) totalCorrect++; }
+    });
+  });
+  Object.values(mcScores).forEach(s => { totalCorrect += s.correct; totalPossible += s.total; });
+  Object.values(matchState).forEach(s => { totalCorrect += s.score; totalPossible += s.total; });
+  const pct = totalPossible > 0 ? Math.round((totalCorrect / totalPossible) * 100) : 0;
+  document.getElementById('totalScore').textContent = pct + '%';
+  const cont = document.querySelector('.total-score-container');
+  cont.style.borderColor = pct >= 80 ? '#22C55E' : pct >= 60 ? '#F59E0B' : '#10B981';
+}
+
+// ===================== EMOJI =====================
+function selectEmoji(btn) {
+  const group = btn.closest('.emoji-options');
+  group.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+</script>
+</body>
+</html>
